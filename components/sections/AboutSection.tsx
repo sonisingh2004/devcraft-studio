@@ -4,6 +4,19 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
+const ABOUT_DETAILS = [
+  {
+    index: "01",
+    title: "Engineering Philosophy",
+    body: ABOUT_COPY.philosophy,
+  },
+  {
+    index: "02",
+    title: "How We Partner",
+    body: ABOUT_COPY.clientApproach,
+  },
+];
+
 export function AboutSection() {
   return (
     <section className="border-b border-border bg-canvas py-20 lg:py-28">
@@ -14,8 +27,11 @@ export function AboutSection() {
               {ABOUT_COPY.eyebrow}
             </p>
             <h2 className="section-title mt-4">
-              {ABOUT_COPY.mission}
+              An engineering studio built for craft and clarity.
             </h2>
+            <p className="mt-6 max-w-xl text-base leading-[1.75] text-ink-secondary sm:text-lg">
+              {ABOUT_COPY.mission}
+            </p>
             <div className="mt-8">
               <Link
                 href="/about"
@@ -27,30 +43,32 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="space-y-8 border-t border-border pt-8 lg:col-span-5 lg:col-start-8 lg:border-t-0 lg:pt-0">
+          <div className="lg:col-span-6">
             <Reveal>
-              <p className="text-base leading-[1.75] text-ink-secondary">
+              <p className="text-lg leading-[1.75] text-ink sm:text-xl sm:leading-[1.65]">
                 {ABOUT_COPY.intro}
               </p>
             </Reveal>
 
-            <Reveal delayMs={50} className="border-t border-border pt-6">
-              <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                Engineering Philosophy
-              </div>
-              <p className="mt-2.5 text-sm leading-[1.7] text-ink-secondary">
-                {ABOUT_COPY.philosophy}
-              </p>
-            </Reveal>
-
-            <Reveal delayMs={100} className="border-t border-border pt-6">
-              <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
-                How We Partner
-              </div>
-              <p className="mt-2.5 text-sm leading-[1.7] text-ink-secondary">
-                {ABOUT_COPY.clientApproach}
-              </p>
-            </Reveal>
+            <div className="mt-9 grid grid-cols-1 gap-8 border-t border-ink/15 pt-8 sm:grid-cols-2">
+              {ABOUT_DETAILS.map((detail, idx) => (
+                <Reveal key={detail.title} delayMs={60 + idx * 60}>
+                  <div>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-ink">
+                        {detail.title}
+                      </h3>
+                      <span className="font-sans text-[11px] text-ink-muted">
+                        {detail.index}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-sm leading-[1.75] text-ink-secondary">
+                      {detail.body}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </Container>
