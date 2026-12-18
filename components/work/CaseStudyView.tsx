@@ -54,6 +54,8 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
               src={project.imageSrc}
               alt={project.imageAlt}
               priority
+              framed
+              frameLabel={`devcraft.studio/work/${project.slug}`}
               aspectClass="aspect-[16/9]"
             />
           </div>
@@ -194,7 +196,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
               All work &rarr;
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {related.map((item) => (
               <Link
                 key={item.slug}
@@ -206,15 +208,17 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                   alt={item.imageAlt}
                   aspectClass="aspect-[16/10]"
                 />
-                <p className="mt-4 font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
-                  {item.category}
-                </p>
-                <h3 className="mt-2 font-display text-2xl text-ink transition-colors group-hover:text-accent">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.65] text-ink-secondary">
-                  {item.shortDescription}
-                </p>
+                <div className="pt-5">
+                  <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                    {item.category}
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl text-ink transition-colors group-hover:text-accent">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-[1.65] text-ink-secondary">
+                    {item.shortDescription}
+                  </p>
+                </div>
               </Link>
             ))}
           </div>

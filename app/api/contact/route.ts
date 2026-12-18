@@ -31,17 +31,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL;
-  const fromEmail = process.env.CONTACT_FROM_EMAIL;
+  const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+  const webhookSecret = process.env.GOOGLE_SHEETS_SECRET?.trim();
 
-  if (!resendApiKey || !toEmail || !fromEmail) {
+  if (!webhookUrl) {
     return NextResponse.json(
       {
         ok: false,
         code: "EMAIL_NOT_CONFIGURED",
         message:
-          "Automated email delivery is not configured in this environment yet. Your inquiry details were validated, but no email was sent. Please use the direct email link below to send your brief.",
+          "Automated enquiry delivery is not configured in this environment yet. Your details were validated, but nothing was submitted. Please use the direct email link below or message us on WhatsApp.",
       },
       { status: 503 }
     );
@@ -49,43 +48,64 @@ export async function POST(request: Request) {
 
   const { data } = validation;
 
-  const textBody = [
-    `New Project Inquiry — DevCraft Studio`,
-    ``,
-    `Full Name: ${data.fullName}`,
-    `Business Email: ${data.businessEmail}`,
-    `Company: ${data.companyName}`,
-    `Project Type: ${data.projectType}`,
-    `Estimated Budget: ${data.estimatedBudget}`,
-    `Expected Timeline: ${data.expectedTimeline}`,
-    ``,
-    `Project Description:`,
-    data.projectDescription,
-  ].join("\n");
-
   try {
-    const emailResponse = await fetch("https://api.resend.com/emails", {
+    const webhookResponse = await fetch(webhookUrl, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${resendApiKey}`,
         "Content-Type": "application/json",
       },
+      redirect: "follow",
       body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: data.businessEmail,
-        subject: `[Project Inquiry] ${data.companyName} — ${data.projectType}`,
-        text: textBody,
+        ...data,
+        submittedAt: new Date().toISOString(),
+        ...(webhookSecret ? { secret: webhookSecret } : {}),
       }),
     });
 
-    if (!emailResponse.ok) {
+    const contentType = webhookResponse.headers.get("content-type") ?? "";
+    const rawText = await webhookResponse.text();
+
+    if (!webhookResponse.ok || !contentType.includes("application/json")) {
+      if (process.env.NODE_ENV !== "production") {
+        console.error(
+          "[contact/route] Apps Script returned",
+          webhookResponse.status,
+          contentType
+        );
+      }
       return NextResponse.json(
         {
           ok: false,
           code: "DELIVERY_FAILED",
           message:
-            "We could not deliver your inquiry right now. Please try again or email us directly.",
+            "We could not record your enquiry right now. Please try again or reach us directly via email or WhatsApp.",
+        },
+        { status: 502 }
+      );
+    }
+
+    let parsed: { ok?: boolean } = {};
+    try {
+      parsed = JSON.parse(rawText) as { ok?: boolean };
+    } catch {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "DELIVERY_FAILED",
+          message:
+            "Unexpected response from the enquiry service. Please contact us via email or WhatsApp.",
+        },
+        { status: 502 }
+      );
+    }
+
+    if (parsed.ok === false) {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "DELIVERY_FAILED",
+          message:
+            "We could not log your enquiry right now. Please contact us via email or WhatsApp.",
         },
         { status: 502 }
       );
@@ -96,7 +116,7 @@ export async function POST(request: Request) {
         ok: true,
         delivered: true,
         message:
-          "Thank you. Your project inquiry has been received and we will respond within one business day.",
+          "Thank you. Your project enquiry has been received and we will respond within one business day.",
       },
       { status: 200 }
     );
@@ -106,7 +126,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "NETWORK_ERROR",
         message:
-          "Unable to reach the email delivery service. Please email us directly while we look into this.",
+          "Unable to reach the enquiry service right now. Please email or message us on WhatsApp directly.",
       },
       { status: 502 }
     );

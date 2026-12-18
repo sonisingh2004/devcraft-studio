@@ -86,6 +86,25 @@ export function MessageIcon(props: IconProps) {
   );
 }
 
+export function WhatsAppIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={props.className ?? "h-4 w-4"}
+      {...props}
+    >
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  );
+}
+
 export function CheckCircleIcon(props: IconProps) {
   return (
     <IconBase {...props}>
@@ -102,31 +121,5 @@ export function AlertCircleIcon(props: IconProps) {
       <path d="M12 8v4" />
       <path d="M12 16h.01" />
     </IconBase>
-  );
-}
-
-export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className={className}
-    >
-      <rect
-        x="1"
-        y="1"
-        width="30"
-        height="30"
-        rx="4"
-        style={{ fill: "var(--action-bg)" }}
-      />
-      <path
-        d="M9 10h6.5a5.5 5.5 0 0 1 0 11H9V10Z"
-        style={{ stroke: "var(--action-fg)" }}
-        strokeWidth="2"
-      />
-      <rect x="20" y="18" width="4" height="4" rx="0.5" fill="#B96F52" />
-    </svg>
   );
 }

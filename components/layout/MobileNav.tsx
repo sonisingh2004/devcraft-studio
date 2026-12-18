@@ -136,7 +136,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
               className="w-full"
               onClick={() => onOpenChange(false)}
             >
-              Let’s Talk
+              Start a Project
               <ArrowRightIcon className="h-4 w-4" />
             </ButtonLink>
             <p className="mt-5 text-sm text-ink-muted">

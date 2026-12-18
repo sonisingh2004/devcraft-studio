@@ -1,25 +1,28 @@
+import Image from "next/image";
 import Link from "next/link";
 import { NAV_LINKS, SITE_CONFIG } from "@/data/agency";
 import { SERVICES } from "@/data/services";
 import { Container } from "@/components/ui/Container";
 import {
   ArrowUpRightIcon,
-  BrandMark,
   MailIcon,
-  MessageIcon,
+  WhatsAppIcon,
 } from "@/components/ui/Icons";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-subtle/60 text-ink">
+    <footer className="theme-dark border-t border-navy-line bg-canvas text-ink">
       <Container className="py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <BrandMark className="h-7 w-7" />
-              <span className="text-base font-semibold tracking-[-0.02em] text-ink">
-                {SITE_CONFIG.name}
-              </span>
+            <Link href="/" aria-label={`${SITE_CONFIG.name}, home`} className="inline-flex">
+              <Image
+                src="/brand/devcraft-logo.png"
+                alt=""
+                width={1000}
+                height={191}
+                className="h-12 w-auto"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-[1.65] text-ink-secondary">
               {SITE_CONFIG.description}
@@ -38,7 +41,7 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-ink-secondary transition-colors hover:text-accent"
               >
-                <MessageIcon className="h-4 w-4 text-ink-muted" />
+                <WhatsAppIcon className="h-4 w-4 text-ink-muted" />
                 <span>WhatsApp: {SITE_CONFIG.whatsappNumber}</span>
               </a>
               <a

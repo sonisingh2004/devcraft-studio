@@ -80,8 +80,10 @@
   /* Motion */
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Elevation: used only where an overlay needs separation */
+  /* Elevation */
   --shadow-overlay: 0 12px 32px rgba(20, 40, 59, 0.08);
+  --shadow-card: 0 1px 2px rgba(20, 40, 59, 0.04), 0 12px 32px -20px rgba(20, 40, 59, 0.22);
+  --shadow-frame: 0 30px 64px -22px rgba(6, 15, 24, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
 
 @theme inline {
@@ -286,6 +288,35 @@
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--accent);
+}
+
+/* Italic serif accent for a word or short phrase inside a display heading */
+@utility serif-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Hero display title, sized for the full-width showcase layout.
+   Capped by viewport height so the showcase stays visible on short laptops. */
+@utility hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, min(1.5rem + 5.4vw, 10.5vh), 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+/* Standard section display heading */
+@utility section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  color: var(--ink-primary);
 }
 
 /* Editorial accent for short statements only (Instrument Serif) */

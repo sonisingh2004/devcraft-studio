@@ -11,35 +11,32 @@ export function PrinciplesSection() {
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               Working Principles
             </p>
-            <h2 className="mt-3 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+            <h2 className="section-title mt-4">
               Standards we hold ourselves to on every project.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm leading-[1.7] text-ink-secondary sm:text-base">
-              We publish client endorsements only when verified reviews are
-              supplied. Until then, here is how we work and protect your
-              interests.
+              Clear engineering commitments that guide how we scope, build, and
+              support every software engagement.
             </p>
           </div>
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
           {WORKING_PRINCIPLES.map((principle, idx) => (
-            <Reveal
-              key={principle.number}
-              delayMs={idx * 40}
-              className="border-t border-ink/25 pt-6"
-            >
-              <span className="font-sans text-xs text-ink-muted">
-                {principle.number}
-              </span>
-              <h3 className="mt-3 font-display text-2xl font-medium tracking-[-0.015em] text-ink">
-                {principle.title}
-              </h3>
-              <p className="mt-3 text-sm leading-[1.7] text-ink-secondary">
-                {principle.description}
-              </p>
+            <Reveal key={principle.number} delayMs={idx * 40}>
+              <article className="group border-t border-ink/20 pt-6 transition-colors duration-200 hover:border-terracotta">
+                <span className="font-sans text-xs text-ink-muted">
+                  {principle.number}
+                </span>
+                <h3 className="mt-3 font-display text-2xl font-medium tracking-[-0.015em] text-ink sm:text-[1.7rem] sm:leading-[1.2]">
+                  {principle.title}
+                </h3>
+                <p className="mt-3 text-sm leading-[1.7] text-ink-secondary">
+                  {principle.description}
+                </p>
+              </article>
             </Reveal>
           ))}
         </div>

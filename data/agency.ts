@@ -14,8 +14,9 @@ export const SITE_CONFIG = {
     "Boutique software development studio designing and engineering custom business websites, full-stack web applications, SaaS platforms, e-commerce systems, and operational dashboards.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://devcraftstudio.example",
   email: "hello@devcraftstudio.example",
-  whatsappNumber: "+1 (555) 014-8920",
-  whatsappHref: "https://wa.me/15550148920",
+  whatsappNumber: "+91 91423 28629",
+  whatsappHref:
+    "https://wa.me/919142328629?text=Hi%20DevCraft%20Studio%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   linkedinHref: "https://www.linkedin.com",
   location: "Remote-first engineering studio serving businesses worldwide",
   responseSla: "Within 1 business day",

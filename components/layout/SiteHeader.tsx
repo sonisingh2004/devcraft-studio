@@ -1,12 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/data/agency";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
-import { ArrowRightIcon, BrandMark } from "@/components/ui/Icons";
+import { ArrowRightIcon } from "@/components/ui/Icons";
 import { MobileNav } from "@/components/layout/MobileNav";
 
 const SCROLL_THRESHOLD = 24;
@@ -33,9 +34,9 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 h-[var(--header-height)] border-b transition-[background-color,border-color] duration-300 ease-brand ${
-        isHome ? "theme-dark" : ""
-      } ${transparent ? "border-transparent bg-transparent" : "border-border bg-canvas"}`}
+      className={`theme-dark fixed inset-x-0 top-0 z-40 h-[var(--header-height)] border-b transition-[background-color,border-color] duration-300 ease-brand ${
+        transparent ? "border-transparent bg-transparent" : "border-navy-line bg-canvas"
+      }`}
     >
       <Container className="flex h-full items-center justify-between gap-6">
         <Link
@@ -43,7 +44,14 @@ export function SiteHeader() {
           aria-label={`${SITE_CONFIG.name}, home`}
           className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
-          <BrandMark className="h-7 w-7 transition-transform duration-150 group-hover:scale-[1.03]" />
+          <Image
+            src="/brand/devcraft-mark.png"
+            alt=""
+            width={394}
+            height={265}
+            priority
+            className="h-9 w-auto transition-transform duration-150 group-hover:scale-[1.03]"
+          />
           <span aria-hidden="true" className="font-display text-[17px] tracking-[-0.02em] text-ink">
             <span className="font-semibold">DevCraft</span>
             <span className="ml-1.5 font-normal text-ink-secondary">Studio</span>
@@ -76,7 +84,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-3">
           <div className="hidden lg:block">
             <ButtonLink href="/contact" variant="primary" size="sm">
-              Let’s Talk
+              Start a Project
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </ButtonLink>
           </div>

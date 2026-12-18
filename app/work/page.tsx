@@ -6,7 +6,7 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 export const metadata: Metadata = {
   title: "Selected Work & Reference Systems",
   description:
-    "Explore internal software concepts and reference architectures spanning HR management, core banking operations, B2B industrial marketplaces, tourism platforms, and cloud kitchen software.",
+    "Explore software systems and web platforms spanning HR management, regulatory compliance, core banking operations, tourism, and education discovery.",
 };
 
 export default function WorkPage() {

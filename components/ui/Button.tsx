@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "ghost" | "dark" | "link";
-type Size = "sm" | "md" | "lg";
+type Size = "sm" | "md" | "lg" | "xl";
 
 /*
  * primary   Navy on light surfaces, ivory on dark surfaces (via --action-* tokens)
@@ -28,6 +28,7 @@ const SIZE_CLASSES: Record<Size, string> = {
   sm: "h-10 px-3.5 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-[15px]",
+  xl: "h-14 px-7 text-base",
 };
 
 const BASE_CLASSES =

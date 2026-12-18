@@ -13,16 +13,16 @@ export function AboutSection() {
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               {ABOUT_COPY.eyebrow}
             </p>
-            <h2 className="mt-4 font-display text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="section-title mt-4">
               {ABOUT_COPY.mission}
             </h2>
             <div className="mt-8">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 border-b border-border-strong pb-1 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                className="group/link inline-flex items-center gap-2 border-b border-border-strong pb-1 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 <span>About Our Studio &amp; Philosophy</span>
-                <ArrowRightIcon className="h-4 w-4" />
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
               </Link>
             </div>
           </div>

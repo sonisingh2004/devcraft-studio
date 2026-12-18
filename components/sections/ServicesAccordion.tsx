@@ -28,7 +28,7 @@ export function ServicesAccordion() {
                   {service.index}
                 </span>
                 <div>
-                  <h3 className="font-display text-2xl font-medium tracking-[-0.015em] text-ink transition-colors group-hover:text-accent sm:text-[1.85rem]">
+                  <h3 className="font-display text-2xl font-medium tracking-[-0.015em] text-ink transition-colors group-hover:text-accent sm:text-[1.9rem] sm:leading-[1.15]">
                     {service.title}
                   </h3>
                   <p className="mt-2 max-w-2xl text-sm leading-[1.65] text-ink-secondary">
@@ -39,9 +39,20 @@ export function ServicesAccordion() {
 
               <span
                 aria-hidden="true"
-                className="mt-1 shrink-0 font-sans text-lg text-ink-muted transition-colors group-hover:text-accent"
+                className={`mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
+                  isOpen
+                    ? "border-terracotta bg-terracotta text-white"
+                    : "border-border-strong text-ink-muted group-hover:border-ink group-hover:text-ink"
+                }`}
               >
-                {isOpen ? "−" : "+"}
+                <span className="relative block h-3.5 w-3.5">
+                  <span className="absolute left-1/2 top-1/2 h-px w-3.5 -translate-x-1/2 -translate-y-1/2 bg-current" />
+                  <span
+                    className={`absolute left-1/2 top-1/2 h-3.5 w-px -translate-x-1/2 -translate-y-1/2 bg-current transition-transform duration-200 ease-brand ${
+                      isOpen ? "scale-y-0" : "scale-y-100"
+                    }`}
+                  />
+                </span>
               </span>
             </button>
 
@@ -81,10 +92,10 @@ export function ServicesAccordion() {
                   <div className="pt-1">
                     <Link
                       href={`/services#${service.id}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accent-hover"
+                      className="group/link inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accent-hover"
                     >
                       <span>View full service scope</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5" />
+                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
                     </Link>
                   </div>
                 </div>

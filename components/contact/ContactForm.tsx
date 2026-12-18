@@ -21,6 +21,7 @@ import {
 const INITIAL_VALUES: ContactPayload = {
   fullName: "",
   businessEmail: "",
+  contactNumber: "",
   companyName: "",
   projectType: "",
   estimatedBudget: "",
@@ -68,6 +69,7 @@ export function ContactForm() {
       [
         `Full Name: ${payload.fullName}`,
         `Business Email: ${payload.businessEmail}`,
+        `Contact Number: ${payload.contactNumber}`,
         `Company: ${payload.companyName}`,
         `Project Type: ${payload.projectType}`,
         `Estimated Budget: ${payload.estimatedBudget}`,
@@ -201,7 +203,7 @@ export function ContactForm() {
             <AlertCircleIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#9A5B13]" />
             <div>
               <p className="font-medium text-ink">
-                Email Service Not Yet Configured
+                Enquiry Delivery Not Yet Configured
               </p>
               <p className="mt-1 text-xs leading-[1.6] text-ink-secondary">
                 {submission.message}
@@ -291,6 +293,40 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label
+            htmlFor={fieldId("contactNumber")}
+            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+          >
+            Contact Number <span className="text-accent">*</span>
+          </label>
+          <input
+            id={fieldId("contactNumber")}
+            name="contactNumber"
+            type="tel"
+            autoComplete="tel"
+            required
+            placeholder="+91 98765 43210"
+            value={values.contactNumber}
+            onChange={(e) => updateField("contactNumber", e.target.value)}
+            aria-invalid={Boolean(errors.contactNumber)}
+            aria-describedby={
+              errors.contactNumber ? errorId("contactNumber") : undefined
+            }
+            className={`${inputBase} ${
+              errors.contactNumber ? "border-[#9F2D2D]" : "border-border-strong"
+            }`}
+          />
+          {errors.contactNumber ? (
+            <p
+              id={errorId("contactNumber")}
+              className="mt-1.5 text-xs text-[#9F2D2D]"
+            >
+              {errors.contactNumber}
+            </p>
+          ) : null}
+        </div>
+
+        <div>
+          <label
             htmlFor={fieldId("companyName")}
             className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
           >
@@ -322,7 +358,9 @@ export function ContactForm() {
             </p>
           ) : null}
         </div>
+      </div>
 
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label
             htmlFor={fieldId("projectType")}
@@ -360,9 +398,7 @@ export function ContactForm() {
             </p>
           ) : null}
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
         <div>
           <label
             htmlFor={fieldId("estimatedBudget")}
@@ -402,46 +438,46 @@ export function ContactForm() {
             </p>
           ) : null}
         </div>
+      </div>
 
-        <div>
-          <label
-            htmlFor={fieldId("expectedTimeline")}
-            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+      <div>
+        <label
+          htmlFor={fieldId("expectedTimeline")}
+          className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+        >
+          Expected Timeline <span className="text-accent">*</span>
+        </label>
+        <select
+          id={fieldId("expectedTimeline")}
+          name="expectedTimeline"
+          required
+          value={values.expectedTimeline}
+          onChange={(e) => updateField("expectedTimeline", e.target.value)}
+          aria-invalid={Boolean(errors.expectedTimeline)}
+          aria-describedby={
+            errors.expectedTimeline ? errorId("expectedTimeline") : undefined
+          }
+          className={`${inputBase} ${
+            errors.expectedTimeline
+              ? "border-[#9F2D2D]"
+              : "border-border-strong"
+          }`}
+        >
+          <option value="">Select expected timeline</option>
+          {TIMELINE_OPTIONS.map((option) => (
+            <option key={option} value={option}>
+              {option}
+            </option>
+          ))}
+        </select>
+        {errors.expectedTimeline ? (
+          <p
+            id={errorId("expectedTimeline")}
+            className="mt-1.5 text-xs text-[#9F2D2D]"
           >
-            Expected Timeline <span className="text-accent">*</span>
-          </label>
-          <select
-            id={fieldId("expectedTimeline")}
-            name="expectedTimeline"
-            required
-            value={values.expectedTimeline}
-            onChange={(e) => updateField("expectedTimeline", e.target.value)}
-            aria-invalid={Boolean(errors.expectedTimeline)}
-            aria-describedby={
-              errors.expectedTimeline ? errorId("expectedTimeline") : undefined
-            }
-            className={`${inputBase} ${
-              errors.expectedTimeline
-                ? "border-[#9F2D2D]"
-                : "border-border-strong"
-            }`}
-          >
-            <option value="">Select expected timeline</option>
-            {TIMELINE_OPTIONS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          {errors.expectedTimeline ? (
-            <p
-              id={errorId("expectedTimeline")}
-              className="mt-1.5 text-xs text-[#9F2D2D]"
-            >
-              {errors.expectedTimeline}
-            </p>
-          ) : null}
-        </div>
+            {errors.expectedTimeline}
+          </p>
+        ) : null}
       </div>
 
       <div>

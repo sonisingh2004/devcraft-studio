@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/agency";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { MailIcon, MessageIcon } from "@/components/ui/Icons";
+import { MailIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "Start a Project — Contact",
@@ -52,7 +52,7 @@ export default function ContactPage() {
                   rel="noopener noreferrer"
                   className="mt-1.5 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
                 >
-                  <MessageIcon className="h-4 w-4 text-accent" />
+                  <WhatsAppIcon className="h-4 w-4 text-accent" />
                   <span>{SITE_CONFIG.whatsappNumber}</span>
                 </a>
               </div>

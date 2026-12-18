@@ -9,10 +9,10 @@ export const PROJECT_TYPES = [
 ] as const;
 
 export const BUDGET_RANGES = [
-  "Under $5,000",
-  "$5,000 – $15,000",
-  "$15,000 – $35,000",
-  "$35,000+",
+  "Under ₹10,000",
+  "₹10,000 – ₹15,000",
+  "₹15,000 – ₹20,000",
+  "₹20,000+",
   "Not yet defined — need scoping",
 ] as const;
 
@@ -26,6 +26,7 @@ export const TIMELINE_OPTIONS = [
 export interface ContactPayload {
   fullName: string;
   businessEmail: string;
+  contactNumber: string;
   companyName: string;
   projectType: string;
   estimatedBudget: string;
@@ -36,6 +37,7 @@ export interface ContactPayload {
 export type ContactFieldErrors = Partial<Record<keyof ContactPayload, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_CHAR_PATTERN = /^[+]?[\d\s()-]+$/;
 
 export function validateContactPayload(
   raw: Partial<Record<keyof ContactPayload, unknown>>
@@ -48,6 +50,8 @@ export function validateContactPayload(
     fullName: typeof raw.fullName === "string" ? raw.fullName.trim() : "",
     businessEmail:
       typeof raw.businessEmail === "string" ? raw.businessEmail.trim() : "",
+    contactNumber:
+      typeof raw.contactNumber === "string" ? raw.contactNumber.trim() : "",
     companyName:
       typeof raw.companyName === "string" ? raw.companyName.trim() : "",
     projectType:
@@ -70,6 +74,16 @@ export function validateContactPayload(
 
   if (!EMAIL_PATTERN.test(data.businessEmail)) {
     errors.businessEmail = "Please enter a valid business email address.";
+  }
+
+  const digitCount = data.contactNumber.replace(/\D/g, "").length;
+  if (
+    !PHONE_CHAR_PATTERN.test(data.contactNumber) ||
+    digitCount < 7 ||
+    digitCount > 15
+  ) {
+    errors.contactNumber =
+      "Please enter a valid phone or WhatsApp number (7–15 digits).";
   }
 
   if (data.companyName.length < 2) {
