@@ -24,11 +24,11 @@ export function ServicesAccordion() {
               className="group flex w-full items-start justify-between gap-6 text-left cursor-pointer"
             >
               <div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-8">
-                <span className="font-mono text-xs text-ink-muted">
+                <span className="font-sans text-xs text-ink-muted">
                   {service.index}
                 </span>
                 <div>
-                  <h3 className="font-serif text-2xl font-normal tracking-[-0.015em] text-ink transition-colors group-hover:text-accent sm:text-[1.85rem]">
+                  <h3 className="font-display text-2xl font-medium tracking-[-0.015em] text-ink transition-colors group-hover:text-accent sm:text-[1.85rem]">
                     {service.title}
                   </h3>
                   <p className="mt-2 max-w-2xl text-sm leading-[1.65] text-ink-secondary">
@@ -39,7 +39,7 @@ export function ServicesAccordion() {
 
               <span
                 aria-hidden="true"
-                className="mt-1 shrink-0 font-mono text-lg text-ink-muted transition-colors group-hover:text-accent"
+                className="mt-1 shrink-0 font-sans text-lg text-ink-muted transition-colors group-hover:text-accent"
               >
                 {isOpen ? "−" : "+"}
               </span>
@@ -48,7 +48,7 @@ export function ServicesAccordion() {
             {isOpen ? (
               <div className="mt-6 grid grid-cols-1 gap-8 pl-0 sm:pl-12 lg:grid-cols-12">
                 <div className="lg:col-span-6">
-                  <div className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                  <div className="font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                     What We Deliver
                   </div>
                   <ul className="mt-3 space-y-2 text-sm leading-[1.6] text-ink-secondary">
@@ -63,7 +63,7 @@ export function ServicesAccordion() {
 
                 <div className="space-y-4 lg:col-span-6">
                   <div>
-                    <div className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    <div className="font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                       Business Problem Solved
                     </div>
                     <p className="mt-1.5 text-sm leading-[1.65] text-ink-secondary">
@@ -71,7 +71,7 @@ export function ServicesAccordion() {
                     </p>
                   </div>
                   <div>
-                    <div className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    <div className="font-sans text-[10px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                       When You Need It
                     </div>
                     <p className="mt-1.5 text-sm leading-[1.65] text-ink-secondary">

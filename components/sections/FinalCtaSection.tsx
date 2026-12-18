@@ -12,10 +12,10 @@ export function FinalCtaSection() {
         <Reveal>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
                 Start a Conversation
               </p>
-              <h2 className="mt-4 font-serif text-4xl font-normal leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]">
+              <h2 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]">
                 Have an idea? Let&apos;s build something meaningful.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink-secondary sm:text-lg">

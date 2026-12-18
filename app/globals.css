@@ -1,64 +1,314 @@
 @import "tailwindcss";
 
-:root {
-  --bg-canvas: #f8f6f2;
-  --bg-surface: #ffffff;
-  --bg-subtle: #efece6;
-  --bg-charcoal: #131417;
-  --ink-primary: #131417;
-  --ink-secondary: #4a4f5c;
-  --ink-muted: #707582;
-  --accent: #24358c;
-  --accent-hover: #19266b;
-  --accent-soft: #eaedf8;
-  --border-subtle: #e3dfd6;
-  --border-strong: #c8c2b6;
+/*
+ * DevCraft Studio design system
+ *
+ * 1. Palette and scales live in @theme (raw brand values).
+ * 2. Semantic tokens (canvas, ink, accent, border…) are defined on :root for
+ *    light surfaces and re-mapped inside .theme-dark for dark surfaces.
+ *    Components should use semantic classes (bg-canvas, text-ink, bg-accent)
+ *    so they adapt to the surface they sit on. Use raw palette classes
+ *    (bg-navy, text-terracotta) only when a design calls for that exact color.
+ * 3. Typography is defined as reusable type-* utilities below.
+ *
+ * Breakpoints use Tailwind defaults: sm 640px, md 768px, lg 1024px,
+ * xl 1280px, 2xl 1536px. Fluid clamp() scales handle the in-between sizes.
+ */
+
+@theme {
+  /* Brand palette */
+  --color-navy: #14283b;
+  --color-ivory: #f5f1e9;
+  --color-terracotta: #b96f52;
+  --color-teal: #a7b9b5;
+  --color-gold: #b59a65;
+  --color-charcoal: #242a30;
+  --color-muted: #68737c;
+  --color-soft-border: #ddd8cf;
+  --color-white: #ffffff;
+
+  /* Derived shades (tuned for contrast; not part of the original palette) */
+  --color-navy-deep: #0e1e2d;
+  --color-navy-raised: #1b3248;
+  --color-navy-line: #2a4157;
+  --color-navy-stroke: #5d7389;
+  --color-ivory-deep: #ece6da;
+  --color-ivory-muted: #c9c5bc;
+  --color-slate-muted: #a3afb6;
+  --color-stone: #8f8779;
+  --color-accent-tint: #e3eae8;
+  --color-gold-light: #c9b07f;
+
+  /* Typography families */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-accent: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-mono: initial;
+
+  /* Fluid type scale (size, with paired line-height) */
+  --text-hero: clamp(2.75rem, 1.6rem + 4.4vw, 5.25rem);
+  --text-hero--line-height: 1.02;
+  --text-h1: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  --text-h1--line-height: 1.06;
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+
+  --tracking-display: -0.035em;
+  --tracking-heading: -0.02em;
+  --tracking-eyebrow: 0.12em;
+
+  /* Containers */
+  --container-content: 80rem;
+  --container-narrow: 56rem;
+  --container-reading: 42rem;
+
+  /* Radii: restrained corners, no pill-shaped chrome */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Motion */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Elevation: used only where an overlay needs separation */
+  --shadow-overlay: 0 12px 32px rgba(20, 40, 59, 0.08);
 }
 
 @theme inline {
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-subtle: var(--bg-subtle);
-  --color-charcoal: var(--bg-charcoal);
   --color-ink: var(--ink-primary);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-action: var(--action-bg);
+  --color-action-fg: var(--action-fg);
+  --color-action-hover: var(--action-hover);
   --color-border: var(--border-subtle);
   --color-border-strong: var(--border-strong);
-
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, Cambria, "Times New Roman", serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-focus: var(--focus-ring);
 }
 
-html {
-  scroll-behavior: smooth;
+/* Light surface (default) */
+:root,
+.theme-light {
+  --bg-canvas: var(--color-ivory);
+  --bg-surface: var(--color-white);
+  --bg-subtle: var(--color-ivory-deep);
+  --ink-primary: var(--color-navy);
+  --ink-secondary: var(--color-charcoal);
+  --ink-muted: var(--color-muted);
+  --accent: var(--color-navy);
+  --accent-hover: var(--color-navy-deep);
+  --accent-soft: var(--color-accent-tint);
+  --on-accent: var(--color-white);
+  --action-bg: var(--color-navy);
+  --action-fg: var(--color-white);
+  --action-hover: var(--color-navy-deep);
+  --border-subtle: var(--color-soft-border);
+  --border-strong: var(--color-stone);
+  --focus-ring: var(--color-terracotta);
   color-scheme: light;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Dark surface: apply to any section or container that should invert */
+.theme-dark {
+  --bg-canvas: var(--color-navy);
+  --bg-surface: var(--color-navy-raised);
+  --bg-subtle: var(--color-navy-raised);
+  --ink-primary: var(--color-ivory);
+  --ink-secondary: var(--color-ivory-muted);
+  --ink-muted: var(--color-slate-muted);
+  --accent: var(--color-gold);
+  --accent-hover: var(--color-gold-light);
+  --accent-soft: var(--color-navy-raised);
+  --on-accent: var(--color-navy);
+  --action-bg: var(--color-ivory);
+  --action-fg: var(--color-navy);
+  --action-hover: var(--color-ivory-deep);
+  --border-subtle: var(--color-navy-line);
+  --border-strong: var(--color-navy-stroke);
+  --focus-ring: var(--color-terracotta);
+  color-scheme: dark;
+}
+
+@layer base {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-secondary);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--tracking-display);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+    letter-spacing: var(--tracking-heading);
+  }
+
+  h4 {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One focus treatment for the whole site: terracotta reads on both surfaces */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-navy);
+    color: var(--color-ivory);
+  }
+
+  .theme-dark ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-navy);
   }
 }
 
-body {
-  background-color: var(--bg-canvas);
+/* Reusable typographic styles */
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--tracking-display);
+  font-weight: 500;
   color: var(--ink-primary);
+}
+
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--tracking-display);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--tracking-heading);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+  letter-spacing: var(--tracking-heading);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+@utility type-lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+  color: var(--ink-secondary);
+}
+
+@utility type-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  color: var(--ink-secondary);
+}
+
+@utility type-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  color: var(--ink-muted);
+}
+
+@utility type-eyebrow {
   font-family: var(--font-sans);
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-::selection {
-  background-color: var(--accent-soft);
-  color: var(--accent-hover);
+/* Editorial accent for short statements only (Instrument Serif) */
+@utility type-accent {
+  font-family: var(--font-accent);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--ink-primary);
 }
 
-/* Editorial hero entrance */
+/* Layout spacing */
+@utility section-space {
+  padding-block: clamp(4rem, 3rem + 4vw, 7.5rem);
+}
+
+@utility section-space-tight {
+  padding-block: clamp(3rem, 2.25rem + 3vw, 5rem);
+}
+
+/* Motion: short, restrained, shared easing */
+@utility lift-on-hover {
+  transition: transform 250ms var(--ease-brand);
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
 @keyframes editorial-enter {
   from {
     opacity: 0;
@@ -71,24 +321,24 @@ body {
 }
 
 .animate-editorial-enter {
-  animation: editorial-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: editorial-enter 0.6s var(--ease-brand) both;
 }
 
 .animate-editorial-delay-1 {
-  animation: editorial-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  animation: editorial-enter 0.65s var(--ease-brand) 0.08s both;
 }
 
 .animate-editorial-delay-2 {
-  animation: editorial-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  animation: editorial-enter 0.65s var(--ease-brand) 0.16s both;
 }
 
-/* Subtle section reveal */
+/* Subtle section reveal (driven by components/ui/Reveal.tsx) */
 .reveal-block {
   opacity: 0;
   transform: translateY(14px);
   transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.55s var(--ease-brand),
+    transform 0.55s var(--ease-brand);
 }
 
 .reveal-block[data-visible="true"] {
@@ -97,6 +347,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-editorial-enter,
   .animate-editorial-delay-1,
   .animate-editorial-delay-2 {
@@ -107,5 +361,17 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .lift-on-hover:hover {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

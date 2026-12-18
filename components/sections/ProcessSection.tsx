@@ -7,10 +7,10 @@ export function ProcessSection() {
       <Container>
         <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               Development Process
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-3 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
               Six disciplined stages from discovery to long-term stewardship.
             </h2>
           </div>

@@ -29,7 +29,7 @@ export function ProcessInteractive() {
             >
               <div className="flex items-baseline gap-5">
                 <span
-                  className={`font-mono text-xs ${
+                  className={`font-sans text-xs ${
                     active ? "font-semibold text-accent" : "text-ink-muted"
                   }`}
                 >
@@ -57,15 +57,15 @@ export function ProcessInteractive() {
       <div className="flex flex-col justify-between border-t border-ink/20 pt-8 lg:col-span-7 lg:border-t-0 lg:border-l lg:border-border lg:pl-14 lg:pt-2">
         <div>
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
+            <span className="font-sans text-xs uppercase tracking-[0.14em] text-accent">
               Stage {current.number} / 06
             </span>
-            <span className="font-mono text-xs text-ink-muted">
+            <span className="font-sans text-xs text-ink-muted">
               Structured Milestone
             </span>
           </div>
 
-          <h3 className="mt-6 font-serif text-3xl font-normal leading-[1.15] tracking-[-0.02em] text-ink sm:text-4xl">
+          <h3 className="mt-6 font-display text-3xl font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-4xl">
             {current.title}
           </h3>
 
@@ -75,10 +75,10 @@ export function ProcessInteractive() {
         </div>
 
         <div className="mt-10 border-t border-border pt-6">
-          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+          <div className="font-sans text-[10px] uppercase tracking-[0.12em] text-ink-muted">
             Primary Stage Deliverable
           </div>
-          <div className="mt-2 font-serif text-xl text-ink">
+          <div className="mt-2 font-display text-xl text-ink">
             {current.output}
           </div>
         </div>

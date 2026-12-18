@@ -55,7 +55,7 @@ export function SiteFooter() {
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
             <div>
-              <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+              <h3 className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
                 Navigation
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -73,7 +73,7 @@ export function SiteFooter() {
             </div>
 
             <div className="col-span-2 sm:col-span-1">
-              <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+              <h3 className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
                 Services
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -91,7 +91,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+              <h3 className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
                 Legal & Direct
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">

@@ -7,10 +7,10 @@ export default function NotFound() {
     <section className="bg-canvas py-24 sm:py-32">
       <Container>
         <div className="max-w-xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
             404 · Page Not Found
           </p>
-          <h1 className="mt-4 font-serif text-4xl font-normal tracking-[-0.025em] text-ink sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-medium tracking-[-0.025em] text-ink sm:text-5xl">
             This page could not be found.
           </h1>
           <p className="mt-4 text-base leading-[1.7] text-ink-secondary">

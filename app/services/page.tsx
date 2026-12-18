@@ -19,10 +19,10 @@ export default function ServicesPage() {
         <Container>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
                 Services
               </p>
-              <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl">
+              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl">
                 End-to-end software development shaped around business outcomes.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink-secondary sm:text-lg">
@@ -45,7 +45,7 @@ export default function ServicesPage() {
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="rounded-[4px] border border-border bg-surface px-3 py-1.5 font-mono text-xs text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+                className="rounded-[4px] border border-border bg-surface px-3 py-1.5 font-sans text-xs text-ink-secondary transition-colors hover:border-accent hover:text-accent"
               >
                 {service.index} · {service.title}
               </a>
@@ -64,10 +64,10 @@ export default function ServicesPage() {
             >
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-5">
-                  <span className="font-mono text-xs font-medium text-accent">
+                  <span className="font-sans text-xs font-medium text-accent">
                     Service {service.index}
                   </span>
-                  <h2 className="mt-2 font-serif text-3xl font-normal tracking-[-0.02em] text-ink">
+                  <h2 className="mt-2 font-display text-3xl font-medium tracking-[-0.02em] text-ink">
                     {service.title}
                   </h2>
                   <p className="mt-4 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
@@ -85,7 +85,7 @@ export default function ServicesPage() {
 
                 <div className="space-y-6 lg:col-span-7">
                   <div className="rounded-[5px] border border-border bg-surface p-6">
-                    <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                    <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                       What We Deliver
                     </h3>
                     <ul className="mt-3.5 space-y-2.5">
@@ -105,7 +105,7 @@ export default function ServicesPage() {
 
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div className="rounded-[5px] border border-border bg-surface p-5">
-                      <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
+                      <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-ink-muted">
                         Problems It Solves
                       </h3>
                       <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
@@ -113,7 +113,7 @@ export default function ServicesPage() {
                       </p>
                     </div>
                     <div className="rounded-[5px] border border-border bg-surface p-5">
-                      <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
+                      <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
                         Why &amp; When You Need It
                       </h3>
                       <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
@@ -130,10 +130,10 @@ export default function ServicesPage() {
           <div className="rounded-[6px] border border-border-strong bg-subtle/60 p-7 sm:p-10">
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+                <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
                   Cross-Cutting Capability · Business Automation
                 </p>
-                <h2 className="mt-2 font-serif text-2xl font-normal text-ink sm:text-3xl">
+                <h2 className="mt-2 font-display text-2xl font-medium text-ink sm:text-3xl">
                   Need systems connected rather than rebuilt from scratch?
                 </h2>
                 <p className="mt-3 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">

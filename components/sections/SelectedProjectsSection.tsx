@@ -14,10 +14,10 @@ export function SelectedProjectsSection() {
       <Container>
         <div className="flex flex-col gap-6 border-b border-border pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               Selected Work
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
+            <h2 className="mt-3 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
               Reference architectures &amp; internal product concepts.
             </h2>
             <p className="mt-4 text-sm leading-[1.7] text-ink-secondary sm:text-base">
@@ -49,10 +49,10 @@ export function SelectedProjectsSection() {
             </div>
 
             <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+              <p className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 01 &middot; {lead.category} &middot; {lead.classification}
               </p>
-              <h3 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-[2.25rem]">
+              <h3 className="mt-3 font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-[2.25rem]">
                 <Link
                   href={`/work/${lead.slug}`}
                   className="transition-colors hover:text-accent"
@@ -63,7 +63,7 @@ export function SelectedProjectsSection() {
               <p className="mt-4 text-sm leading-[1.75] text-ink-secondary sm:text-base">
                 {lead.shortDescription}
               </p>
-              <p className="mt-5 font-mono text-[11px] text-ink-muted">
+              <p className="mt-5 font-sans text-[11px] text-ink-muted">
                 {lead.scopeTags.join(" · ")}
               </p>
               <div className="mt-7">
@@ -93,15 +93,15 @@ export function SelectedProjectsSection() {
                 </Link>
 
                 <div className="mt-5 flex items-baseline justify-between gap-4 border-t border-border pt-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                  <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
                     0{idx + 2} &middot; {project.category}
                   </p>
-                  <span className="font-mono text-[11px] text-ink-muted">
+                  <span className="font-sans text-[11px] text-ink-muted">
                     {project.classification}
                   </span>
                 </div>
 
-                <h3 className="mt-3 font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[1.85rem]">
+                <h3 className="mt-3 font-display text-2xl font-medium tracking-[-0.015em] text-ink sm:text-[1.85rem]">
                   <Link
                     href={`/work/${project.slug}`}
                     className="transition-colors hover:text-accent"
@@ -115,7 +115,7 @@ export function SelectedProjectsSection() {
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <span className="font-mono text-[11px] text-ink-muted">
+                  <span className="font-sans text-[11px] text-ink-muted">
                     {project.technologies.slice(0, 3).join(" · ")}
                   </span>
                   <Link

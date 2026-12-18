@@ -23,17 +23,17 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
         <Container>
           <Link
             href="/work"
-            className="inline-flex items-center gap-2 font-mono text-xs text-ink-secondary transition-colors hover:text-accent"
+            className="inline-flex items-center gap-2 font-sans text-xs text-ink-secondary transition-colors hover:text-accent"
           >
             <span>&larr; Back to All Work</span>
           </Link>
 
           <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8">
-              <p className="font-mono text-xs uppercase tracking-[0.12em] text-accent">
+              <p className="font-sans text-xs uppercase tracking-[0.12em] text-accent">
                 {project.category} &middot; {project.classification}
               </p>
-              <h1 className="mt-4 font-serif text-4xl font-normal leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.5rem]">
                 {project.title}
               </h1>
               <p className="mt-4 max-w-2xl text-lg leading-[1.65] text-ink-secondary">
@@ -65,7 +65,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="space-y-12 lg:col-span-8">
               <div>
-                <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+                <h2 className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
                   01 &middot; Overview
                 </h2>
                 <p className="mt-4 text-base leading-[1.75] text-ink-secondary sm:text-[17px]">
@@ -75,7 +75,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
               <div className="grid grid-cols-1 gap-8 border-y border-border py-8 sm:grid-cols-2">
                 <div>
-                  <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
+                  <h2 className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-ink-muted">
                     02 &middot; Business Problem
                   </h2>
                   <p className="mt-3 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
@@ -83,7 +83,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                   </p>
                 </div>
                 <div>
-                  <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+                  <h2 className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
                     03 &middot; Technical Solution
                   </h2>
                   <p className="mt-3 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
@@ -93,7 +93,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
               </div>
 
               <div>
-                <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+                <h2 className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
                   04 &middot; Key Features &amp; Modules
                 </h2>
                 <ul className="mt-5 divide-y divide-border border-y border-border">
@@ -112,7 +112,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
               </div>
 
               <div>
-                <h2 className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+                <h2 className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
                   05 &middot; Architecture Considerations
                 </h2>
                 <ul className="mt-4 divide-y divide-border border-t border-border">
@@ -130,7 +130,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
             <aside className="lg:col-span-4">
               <div className="border-t border-ink/25 pt-6 lg:sticky lg:top-28">
-                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+                <h3 className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
                   Engagement Status
                 </h3>
                 <p className="mt-2 text-sm font-medium text-ink">
@@ -143,7 +143,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 </p>
 
                 <div className="mt-6 border-t border-border pt-6">
-                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+                  <h3 className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
                     Scope Areas
                   </h3>
                   <p className="mt-2.5 text-sm leading-[1.7] text-ink-secondary">
@@ -152,7 +152,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 </div>
 
                 <div className="mt-6 border-t border-border pt-6">
-                  <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
+                  <h3 className="font-sans text-xs font-medium uppercase tracking-[0.12em] text-ink-muted">
                     Technology Stack
                   </h3>
                   <div className="mt-3 flex flex-wrap gap-1.5">
@@ -184,7 +184,7 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       <section className="bg-canvas py-16 lg:py-20">
         <Container>
           <div className="flex items-center justify-between border-b border-border pb-4">
-            <h2 className="font-serif text-2xl font-normal text-ink sm:text-3xl">
+            <h2 className="font-display text-2xl font-medium text-ink sm:text-3xl">
               More concepts
             </h2>
             <Link
@@ -206,10 +206,10 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                   alt={item.imageAlt}
                   aspectClass="aspect-[16/10]"
                 />
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                <p className="mt-4 font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
                   {item.category}
                 </p>
-                <h3 className="mt-2 font-serif text-2xl text-ink transition-colors group-hover:text-accent">
+                <h3 className="mt-2 font-display text-2xl text-ink transition-colors group-hover:text-accent">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-[1.65] text-ink-secondary">

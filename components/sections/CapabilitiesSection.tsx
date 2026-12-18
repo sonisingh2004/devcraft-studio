@@ -8,10 +8,10 @@ export function CapabilitiesSection() {
       <Container>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               Capabilities
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-normal leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+            <h2 className="mt-3 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
               Four core disciplines, built around real business operations.
             </h2>
           </div>
@@ -31,20 +31,20 @@ export function CapabilitiesSection() {
               className="border-t border-ink/20 pt-6"
             >
               <div className="flex items-baseline justify-between">
-                <span className="font-mono text-[11px] text-ink-muted">
+                <span className="font-sans text-[11px] text-ink-muted">
                   {item.index}
                 </span>
-                <span className="font-mono text-[11px] text-ink-muted">
+                <span className="font-sans text-[11px] text-ink-muted">
                   {item.focusAreas[0]}
                 </span>
               </div>
-              <h3 className="mt-4 font-serif text-2xl font-normal tracking-[-0.015em] text-ink">
+              <h3 className="mt-4 font-display text-2xl font-medium tracking-[-0.015em] text-ink">
                 {item.title}
               </h3>
               <p className="mt-3 text-sm leading-[1.68] text-ink-secondary">
                 {item.description}
               </p>
-              <p className="mt-5 font-mono text-[11px] leading-[1.6] text-ink-muted">
+              <p className="mt-5 font-sans text-[11px] leading-[1.6] text-ink-muted">
                 {item.focusAreas.join(" · ")}
               </p>
             </Reveal>

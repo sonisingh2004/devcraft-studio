@@ -21,10 +21,10 @@ export default function AboutPage() {
     <>
       <section className="border-b border-border bg-canvas py-16 sm:py-20 lg:py-24">
         <Container>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
             {ABOUT_COPY.eyebrow}
           </p>
-          <h1 className="mt-4 max-w-4xl font-serif text-4xl font-normal leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl">
             {ABOUT_COPY.headline}
           </h1>
           <p className="mt-6 max-w-3xl text-base leading-[1.75] text-ink-secondary sm:text-lg">
@@ -33,7 +33,7 @@ export default function AboutPage() {
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="rounded-[6px] border border-border bg-surface p-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent">
+              <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-accent">
                 Our Mission
               </div>
               <p className="mt-3 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
@@ -41,7 +41,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="rounded-[6px] border border-border bg-surface p-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+              <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Development Philosophy
               </div>
               <p className="mt-3 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
@@ -49,7 +49,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="rounded-[6px] border border-border bg-surface p-7">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+              <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Client Collaboration
               </div>
               <p className="mt-3 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
@@ -64,10 +64,10 @@ export default function AboutPage() {
         <Container>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
                 Working Standards
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-normal tracking-[-0.02em] text-ink sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.02em] text-ink sm:text-4xl">
                 How we earn trust on every engagement.
               </h2>
               <p className="mt-4 text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
@@ -89,10 +89,10 @@ export default function AboutPage() {
                   key={item.number}
                   className="rounded-[6px] border border-border bg-canvas p-6"
                 >
-                  <span className="font-mono text-xs font-medium text-accent">
+                  <span className="font-sans text-xs font-medium text-accent">
                     {item.number}
                   </span>
-                  <h3 className="mt-3 font-serif text-xl text-ink">
+                  <h3 className="mt-3 font-display text-xl text-ink">
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-[1.65] text-ink-secondary">
@@ -104,7 +104,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-16 border-t border-border pt-14">
-            <h2 className="font-serif text-2xl text-ink sm:text-3xl">
+            <h2 className="font-display text-2xl text-ink sm:text-3xl">
               What clients rely on us for
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

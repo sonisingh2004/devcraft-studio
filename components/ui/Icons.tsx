@@ -119,14 +119,14 @@ export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
         width="30"
         height="30"
         rx="4"
-        fill="#16181D"
+        fill="#14283B"
       />
       <path
         d="M9 10h6.5a5.5 5.5 0 0 1 0 11H9V10Z"
-        stroke="#FAF8F5"
+        stroke="#F5F1E9"
         strokeWidth="2"
       />
-      <rect x="20" y="18" width="4" height="4" rx="0.5" fill="#7D91F5" />
+      <rect x="20" y="18" width="4" height="4" rx="0.5" fill="#B96F52" />
     </svg>
   );
 }

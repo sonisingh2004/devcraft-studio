@@ -160,7 +160,7 @@ export function ContactForm() {
         <div className="flex items-start gap-3">
           <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#1F6F54]" />
           <div>
-            <h2 className="font-serif text-2xl text-ink">Inquiry Received</h2>
+            <h2 className="font-display text-2xl text-ink">Inquiry Received</h2>
             <p className="mt-2 text-sm leading-[1.7] text-ink-secondary">
               {submission.message}
             </p>

@@ -45,7 +45,7 @@ export function WorkFilterClient() {
               }`}
             >
               <span>{category}</span>
-              <span className="ml-1.5 font-mono text-[11px] text-ink-muted">
+              <span className="ml-1.5 font-sans text-[11px] text-ink-muted">
                 ({count})
               </span>
               {active ? (
@@ -62,7 +62,7 @@ export function WorkFilterClient() {
       {/* Results */}
       {filteredProjects.length === 0 ? (
         <div className="mt-14 border-t border-border py-12">
-          <p className="font-serif text-2xl text-ink">
+          <p className="font-display text-2xl text-ink">
             No projects in this category yet.
           </p>
           <p className="mt-2 text-sm text-ink-secondary">
@@ -103,15 +103,15 @@ export function WorkFilterClient() {
 
                 <div className={isLeadOdd ? "mt-6 lg:col-span-5 lg:mt-0" : "mt-5"}>
                   <div className="flex items-baseline justify-between gap-4 border-t border-border pt-4">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+                    <span className="font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
                       {project.category}
                     </span>
-                    <span className="font-mono text-[11px] text-ink-muted">
+                    <span className="font-sans text-[11px] text-ink-muted">
                       {project.classification}
                     </span>
                   </div>
 
-                  <h2 className="mt-3 font-serif text-2xl font-normal tracking-[-0.015em] text-ink sm:text-[1.85rem]">
+                  <h2 className="mt-3 font-display text-2xl font-medium tracking-[-0.015em] text-ink sm:text-[1.85rem]">
                     <Link
                       href={`/work/${project.slug}`}
                       className="transition-colors hover:text-accent"
@@ -125,7 +125,7 @@ export function WorkFilterClient() {
                   </p>
 
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-                    <span className="font-mono text-[11px] text-ink-muted">
+                    <span className="font-sans text-[11px] text-ink-muted">
                       {project.technologies.slice(0, 3).join(" · ")}
                     </span>
                     <Link

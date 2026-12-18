@@ -14,10 +14,10 @@ export default function WorkPage() {
     <>
       <section className="border-b border-border bg-canvas py-16 sm:py-20 lg:py-24">
         <Container>
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
             Portfolio &amp; Reference Architectures
           </p>
-          <h1 className="mt-4 max-w-3xl font-serif text-4xl font-normal leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl font-display text-4xl font-medium leading-[1.08] tracking-[-0.025em] text-ink sm:text-5xl">
             Software systems designed for operational clarity.
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-[1.7] text-ink-secondary sm:text-lg">

@@ -40,7 +40,7 @@ export function MobileNav() {
         aria-controls={drawerId}
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-border bg-surface text-ink transition-colors hover:border-border-strong hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-border bg-surface text-ink transition-colors hover:border-border-strong hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
       </button>
@@ -48,7 +48,7 @@ export function MobileNav() {
       {open ? (
         <div
           id={drawerId}
-          className="fixed inset-x-0 top-[69px] z-50 border-b border-border bg-canvas/98 px-6 pb-8 pt-6 shadow-[0_12px_32px_rgba(22,24,29,0.08)] backdrop-blur-sm"
+          className="fixed inset-x-0 top-[69px] z-50 border-b border-border bg-canvas px-6 pb-8 pt-6 shadow-overlay"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => {

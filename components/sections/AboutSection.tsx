@@ -10,10 +10,10 @@ export function AboutSection() {
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               {ABOUT_COPY.eyebrow}
             </p>
-            <h2 className="mt-4 font-serif text-3xl font-normal leading-[1.12] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="mt-4 font-display text-3xl font-medium leading-[1.12] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.65rem]">
               {ABOUT_COPY.mission}
             </h2>
             <div className="mt-8">
@@ -35,7 +35,7 @@ export function AboutSection() {
             </Reveal>
 
             <Reveal delayMs={50} className="border-t border-border pt-6">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+              <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 Engineering Philosophy
               </div>
               <p className="mt-2.5 text-sm leading-[1.7] text-ink-secondary">
@@ -44,7 +44,7 @@ export function AboutSection() {
             </Reveal>
 
             <Reveal delayMs={100} className="border-t border-border pt-6">
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+              <div className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
                 How We Partner
               </div>
               <p className="mt-2.5 text-sm leading-[1.7] text-ink-secondary">

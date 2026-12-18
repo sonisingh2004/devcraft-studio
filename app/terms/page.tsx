@@ -12,19 +12,19 @@ export default function TermsPage() {
     <section className="bg-canvas py-16 sm:py-20 lg:py-24">
       <Container>
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <p className="font-sans text-xs font-medium uppercase tracking-[0.14em] text-accent">
             Legal
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-normal tracking-[-0.025em] text-ink">
+          <h1 className="mt-3 font-display text-4xl font-medium tracking-[-0.025em] text-ink">
             Terms &amp; Conditions
           </h1>
-          <p className="mt-3 font-mono text-xs text-ink-muted">
+          <p className="mt-3 font-sans text-xs text-ink-muted">
             Effective Date: December 2026 · {SITE_CONFIG.legalName}
           </p>
 
           <div className="mt-10 space-y-8 border-t border-border pt-8 text-sm leading-[1.75] text-ink-secondary sm:text-[15px]">
             <div>
-              <h2 className="font-serif text-2xl text-ink">
+              <h2 className="font-display text-2xl text-ink">
                 1. Website Purpose
               </h2>
               <p className="mt-2.5">
@@ -38,7 +38,7 @@ export default function TermsPage() {
             </div>
 
             <div>
-              <h2 className="font-serif text-2xl text-ink">
+              <h2 className="font-display text-2xl text-ink">
                 2. Portfolio &amp; Concept Showcase
               </h2>
               <p className="mt-2.5">
@@ -50,7 +50,7 @@ export default function TermsPage() {
             </div>
 
             <div>
-              <h2 className="font-serif text-2xl text-ink">
+              <h2 className="font-display text-2xl text-ink">
                 3. Intellectual Property
               </h2>
               <p className="mt-2.5">
@@ -62,7 +62,7 @@ export default function TermsPage() {
             </div>
 
             <div>
-              <h2 className="font-serif text-2xl text-ink">
+              <h2 className="font-display text-2xl text-ink">
                 4. Limitation of Liability
               </h2>
               <p className="mt-2.5">
@@ -74,7 +74,7 @@ export default function TermsPage() {
             </div>
 
             <div>
-              <h2 className="font-serif text-2xl text-ink">5. Contact</h2>
+              <h2 className="font-display text-2xl text-ink">5. Contact</h2>
               <p className="mt-2.5">
                 For questions regarding these terms or project contracts, email{" "}
                 <a

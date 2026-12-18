@@ -17,11 +17,11 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-canvas/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-canvas">
       <Container className="flex h-[68px] items-center justify-between gap-6">
         <Link
           href="/"
-          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
           <BrandMark className="h-7 w-7 transition-transform duration-150 group-hover:scale-[1.03]" />
           <div className="flex items-baseline gap-2">

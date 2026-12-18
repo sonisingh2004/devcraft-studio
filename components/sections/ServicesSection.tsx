@@ -10,10 +10,10 @@ export function ServicesSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
                 Services
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-normal leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
+              <h2 className="mt-3 font-display text-3xl font-medium leading-[1.1] tracking-[-0.025em] text-ink sm:text-4xl">
                 Engineering scoped around outcomes, not bloated retainers.
               </h2>
               <p className="mt-4 text-sm leading-[1.7] text-ink-secondary sm:text-base">
