@@ -30,6 +30,13 @@ export const NAV_LINKS: NavLinkItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+export const PRIMARY_NAV_LINKS: NavLinkItem[] = [
+  { label: "Work", href: "/work" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Process", href: "/#process" },
+];
+
 export const CAPABILITIES: CapabilityItem[] = [
   {
     index: "01",

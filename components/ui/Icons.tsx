@@ -119,11 +119,11 @@ export function BrandMark({ className = "h-7 w-7" }: { className?: string }) {
         width="30"
         height="30"
         rx="4"
-        fill="#14283B"
+        style={{ fill: "var(--action-bg)" }}
       />
       <path
         d="M9 10h6.5a5.5 5.5 0 0 1 0 11H9V10Z"
-        stroke="#F5F1E9"
+        style={{ stroke: "var(--action-fg)" }}
         strokeWidth="2"
       />
       <rect x="20" y="18" width="4" height="4" rx="0.5" fill="#B96F52" />

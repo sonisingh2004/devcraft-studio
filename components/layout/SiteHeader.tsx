@@ -2,72 +2,85 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { NAV_LINKS, SITE_CONFIG } from "@/data/agency";
+import { useEffect, useState } from "react";
+import { PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/data/agency";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon, BrandMark } from "@/components/ui/Icons";
 import { MobileNav } from "@/components/layout/MobileNav";
 
+const SCROLL_THRESHOLD = 24;
+
 export function SiteHeader() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const isHome = pathname === "/";
+  const transparent = isHome && !scrolled;
 
   const isActive = (href: string) => {
+    if (href.includes("#")) return false;
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-canvas">
-      <Container className="flex h-[68px] items-center justify-between gap-6">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 h-[var(--header-height)] border-b transition-[background-color,border-color] duration-300 ease-brand ${
+        isHome ? "theme-dark" : ""
+      } ${transparent ? "border-transparent bg-transparent" : "border-border bg-canvas"}`}
+    >
+      <Container className="flex h-full items-center justify-between gap-6">
         <Link
           href="/"
+          aria-label={`${SITE_CONFIG.name}, home`}
           className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
           <BrandMark className="h-7 w-7 transition-transform duration-150 group-hover:scale-[1.03]" />
-          <div className="flex items-baseline gap-2">
-            <span className="text-[15px] font-semibold tracking-[-0.02em] text-ink">
-              {SITE_CONFIG.name}
-            </span>
-          </div>
+          <span aria-hidden="true" className="font-display text-[17px] tracking-[-0.02em] text-ink">
+            <span className="font-semibold">DevCraft</span>
+            <span className="ml-1.5 font-normal text-ink-secondary">Studio</span>
+          </span>
         </Link>
 
         <nav
           aria-label="Main Navigation"
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center lg:flex"
         >
-          {NAV_LINKS.map((item) => {
+          {PRIMARY_NAV_LINKS.map((item) => {
             const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative rounded-[4px] px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
+                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-150 after:absolute after:inset-x-4 after:-bottom-px after:h-[2px] after:origin-left after:bg-accent after:transition-transform after:duration-300 after:ease-brand after:content-[''] ${
                   active
-                    ? "text-accent"
-                    : "text-ink-secondary hover:bg-subtle/70 hover:text-ink"
+                    ? "text-ink after:scale-x-100"
+                    : "text-ink-secondary after:scale-x-0 hover:text-ink hover:after:scale-x-100"
                 }`}
               >
                 {item.label}
-                {active ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-3.5 -bottom-[1px] h-[2px] bg-accent"
-                  />
-                ) : null}
               </Link>
             );
           })}
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <ButtonLink href="/contact" variant="primary" size="sm">
-              Start a Project
+              Let’s Talk
               <ArrowRightIcon className="h-3.5 w-3.5" />
             </ButtonLink>
           </div>
-          <MobileNav />
+          <MobileNav open={menuOpen} onOpenChange={setMenuOpen} />
         </div>
       </Container>
     </header>

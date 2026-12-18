@@ -3,7 +3,7 @@ import { ProcessInteractive } from "@/components/sections/ProcessInteractive";
 
 export function ProcessSection() {
   return (
-    <section className="border-b border-border bg-subtle/40 py-20 lg:py-28">
+    <section id="process" className="border-b border-border bg-subtle/40 py-20 lg:py-28">
       <Container>
         <div className="mb-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">

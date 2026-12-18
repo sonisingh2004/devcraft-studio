@@ -61,7 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <SiteHeader />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 pt-[var(--header-height)]">
           {children}
         </main>
         <SiteFooter />

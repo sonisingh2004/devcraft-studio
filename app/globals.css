@@ -103,6 +103,11 @@
   --color-focus: var(--focus-ring);
 }
 
+/* Fixed header height; main reserves this space and anchors clear the header */
+:root {
+  --header-height: 4.25rem;
+}
+
 /* Light surface (default) */
 :root,
 .theme-light {
@@ -149,6 +154,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
     color-scheme: light;
   }
 
@@ -293,6 +299,35 @@
 }
 
 /* Layout spacing */
+/* Hero entrance: set --enter-delay inline per element to sequence them */
+@utility hero-fade {
+  animation: hero-fade-in 0.8s var(--ease-brand) var(--enter-delay, 0ms) both;
+}
+
+@utility hero-rise {
+  animation: hero-rise-in 1s var(--ease-brand) var(--enter-delay, 0ms) both;
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-rise-in {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
 @utility section-space {
   padding-block: clamp(4rem, 3rem + 4vw, 7.5rem);
 }
@@ -365,6 +400,11 @@
 
   .lift-on-hover:hover {
     transform: none;
+  }
+
+  .hero-fade,
+  .hero-rise {
+    animation: none;
   }
 
   *,
