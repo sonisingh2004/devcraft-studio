@@ -5,7 +5,6 @@ import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { SelectedProjectsSection } from "@/components/sections/SelectedProjectsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { PrinciplesSection } from "@/components/sections/PrinciplesSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -24,7 +23,6 @@ export default function HomePage() {
       <SelectedProjectsSection />
       <ServicesSection />
       <WhyChooseUsSection />
-      <ProcessSection />
       <AboutSection />
       <PrinciplesSection />
       <FinalCtaSection />

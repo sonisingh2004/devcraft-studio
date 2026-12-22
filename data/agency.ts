@@ -1,7 +1,6 @@
 import type {
   CapabilityItem,
   NavLinkItem,
-  ProcessStep,
   StrengthItem,
   WorkingPrinciple,
 } from "@/types/agency";
@@ -13,7 +12,7 @@ export const SITE_CONFIG = {
   description:
     "Boutique software development studio designing and engineering custom business websites, full-stack web applications, SaaS platforms, e-commerce systems, and operational dashboards.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://devcraftstudio.example",
-  email: "hello@devcraftstudio.example",
+  email: "devcraftstudio.official@gmail.com",
   whatsappNumber: "+91 91423 28629",
   whatsappHref:
     "https://wa.me/919142328629?text=Hi%20DevCraft%20Studio%2C%20I%27d%20like%20to%20discuss%20a%20project.",
@@ -35,7 +34,6 @@ export const PRIMARY_NAV_LINKS: NavLinkItem[] = [
   { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-  { label: "Process", href: "/#process" },
 ];
 
 export const CAPABILITIES: CapabilityItem[] = [
@@ -99,51 +97,6 @@ export const WHY_CHOOSE_US: StrengthItem[] = [
     title: "Reliable post-launch support",
     description:
       "Software does not end at deployment. We stay available for dependency updates, performance tuning, security patches, and iterative feature releases.",
-  },
-];
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    number: "01",
-    title: "Discovery & Requirements",
-    summary:
-      "We map your business goals, user roles, edge cases, and existing tools to define a clear technical scope before writing code.",
-    output: "Scope brief & architecture plan",
-  },
-  {
-    number: "02",
-    title: "Planning & UI/UX Design",
-    summary:
-      "We establish information architecture, key user flows, and a cohesive visual system through wireframes and interactive UI prototypes.",
-    output: "Flows, wireframes & UI direction",
-  },
-  {
-    number: "03",
-    title: "Development",
-    summary:
-      "Iterative full-stack engineering in focused milestones—building frontend interfaces, backend APIs, and database schemas in parallel.",
-    output: "Staging builds & milestone reviews",
-  },
-  {
-    number: "04",
-    title: "Testing & Quality Assurance",
-    summary:
-      "Cross-device responsiveness checks, validation of permissions and edge cases, accessibility review, and Core Web Vitals verification.",
-    output: "QA sign-off & launch readiness",
-  },
-  {
-    number: "05",
-    title: "Deployment & Launch",
-    summary:
-      "Production environment setup, domain and SSL configuration, monitoring hooks, and a controlled release with zero guesswork.",
-    output: "Live production system & handover",
-  },
-  {
-    number: "06",
-    title: "Ongoing Support",
-    summary:
-      "Post-launch monitoring, bug resolution, security updates, and structured enhancements as your business requirements evolve.",
-    output: "Maintenance & roadmap iterations",
   },
 ];
 

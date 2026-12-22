@@ -21,49 +21,51 @@ export function WorkFilterClient() {
 
   return (
     <div>
-      {/* Filter Controls */}
-      <div className="flex flex-col gap-5 border-b border-border pb-6 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="flex flex-wrap items-center gap-2"
-        >
-          {PROJECT_CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
-            const count =
-              category === "All"
-                ? PROJECTS.length
-                : PROJECTS.filter((p) => p.category === category).length;
+      {/* Filter toolbar */}
+      <div className="z-20 rounded-xl border border-border bg-surface p-4 shadow-card lg:sticky lg:top-[calc(var(--header-height)_+_1rem)] lg:p-5">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {PROJECT_CATEGORIES.map((category) => {
+              const active = selectedCategory === category;
+              const count =
+                category === "All"
+                  ? PROJECTS.length
+                  : PROJECTS.filter((p) => p.category === category).length;
 
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedCategory(category)}
-                className={`inline-flex h-10 items-center gap-2 rounded-md border px-4 text-sm transition-colors duration-150 cursor-pointer ${
-                  active
-                    ? "border-ink bg-ink font-medium text-ivory"
-                    : "border-border bg-surface text-ink-secondary hover:border-border-strong hover:text-ink"
-                }`}
-              >
-                <span>{category}</span>
-                <span
-                  className={`font-sans text-[11px] ${
-                    active ? "text-ivory/65" : "text-ink-muted"
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`inline-flex h-9 items-center gap-2 rounded-md border px-3.5 text-sm transition-colors duration-150 cursor-pointer ${
+                    active
+                      ? "border-ink bg-ink font-medium text-ivory"
+                      : "border-transparent text-ink-secondary hover:border-border hover:bg-canvas hover:text-ink"
                   }`}
                 >
-                  {String(count).padStart(2, "0")}
-                </span>
-              </button>
-            );
-          })}
+                  <span>{category}</span>
+                  <span
+                    className={`font-sans text-[11px] ${
+                      active ? "text-ivory/65" : "text-ink-muted"
+                    }`}
+                  >
+                    {String(count).padStart(2, "0")}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="shrink-0 font-sans text-[11px] uppercase tracking-[0.14em] text-ink-muted xl:pl-4">
+            Showing {String(filteredProjects.length).padStart(2, "0")} of{" "}
+            {String(PROJECTS.length).padStart(2, "0")} builds
+          </p>
         </div>
-        <p className="shrink-0 font-sans text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-          Showing {String(filteredProjects.length).padStart(2, "0")} of{" "}
-          {String(PROJECTS.length).padStart(2, "0")} builds
-        </p>
       </div>
 
       {/* Results */}
@@ -86,7 +88,7 @@ export function WorkFilterClient() {
       ) : (
         <div
           key={selectedCategory}
-          className="animate-editorial-enter mt-12 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2"
+          className="animate-editorial-enter mt-10 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2"
         >
           {filteredProjects.map((project, index) => {
             const stagger = isStaggered && index % 2 === 1;

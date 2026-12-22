@@ -50,13 +50,6 @@ export interface StrengthItem {
   description: string;
 }
 
-export interface ProcessStep {
-  number: string;
-  title: string;
-  summary: string;
-  output: string;
-}
-
 export interface WorkingPrinciple {
   number: string;
   title: string;

@@ -157,10 +157,10 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-[6px] border border-[#1F6F54]/30 bg-[#E7F3EE]/60 p-8"
+        className="rounded-lg border border-border bg-subtle/60 p-8"
       >
         <div className="flex items-start gap-3">
-          <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#1F6F54]" />
+          <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
           <div>
             <h2 className="font-display text-2xl text-ink">Inquiry Received</h2>
             <p className="mt-2 text-sm leading-[1.7] text-ink-secondary">
@@ -180,7 +180,7 @@ export function ContactForm() {
   }
 
   const inputBase =
-    "mt-2 block w-full rounded-[4px] border bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 transition-colors focus:border-accent focus:outline-none";
+    "mt-2 block w-full rounded-md border bg-surface px-3.5 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition-[border-color,box-shadow] duration-150 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/15";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -224,7 +224,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor={fieldId("fullName")}
-            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+            className="block text-sm font-medium text-ink"
           >
             Full Name <span className="text-accent">*</span>
           </label>
@@ -256,7 +256,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor={fieldId("businessEmail")}
-            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+            className="block text-sm font-medium text-ink"
           >
             Business Email <span className="text-accent">*</span>
           </label>
@@ -294,7 +294,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor={fieldId("contactNumber")}
-            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+            className="block text-sm font-medium text-ink"
           >
             Contact Number <span className="text-accent">*</span>
           </label>
@@ -328,7 +328,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor={fieldId("companyName")}
-            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+            className="block text-sm font-medium text-ink"
           >
             Company Name <span className="text-accent">*</span>
           </label>
@@ -364,7 +364,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor={fieldId("projectType")}
-            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+            className="block text-sm font-medium text-ink"
           >
             Project Type <span className="text-accent">*</span>
           </label>
@@ -402,7 +402,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor={fieldId("estimatedBudget")}
-            className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+            className="block text-sm font-medium text-ink"
           >
             Estimated Budget <span className="text-accent">*</span>
           </label>
@@ -443,7 +443,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor={fieldId("expectedTimeline")}
-          className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+          className="block text-sm font-medium text-ink"
         >
           Expected Timeline <span className="text-accent">*</span>
         </label>
@@ -483,7 +483,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor={fieldId("projectDescription")}
-          className="block text-xs font-medium uppercase tracking-[0.06em] text-ink"
+          className="block text-sm font-medium text-ink"
         >
           Project Description <span className="text-accent">*</span>
         </label>

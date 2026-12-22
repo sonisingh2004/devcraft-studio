@@ -54,7 +54,7 @@ export function SelectedProjectsSection() {
                 <ProjectPreview
                   src={lead.imageSrc}
                   alt={lead.imageAlt}
-                  aspectClass="aspect-[16/10]"
+                  aspectClass="aspect-[2/1]"
                   sizes="(max-width: 1024px) 100vw, 800px"
                 />
               </Link>
@@ -108,7 +108,7 @@ export function SelectedProjectsSection() {
                   <ProjectPreview
                     src={project.imageSrc}
                     alt={project.imageAlt}
-                    aspectClass="aspect-[16/10]"
+                    aspectClass="aspect-[2/1]"
                     sizes="(max-width: 768px) 100vw, 600px"
                   />
                 </Link>

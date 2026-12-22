@@ -28,66 +28,49 @@ const WORK_FACTS = [
 export default function WorkPage() {
   return (
     <>
-      <section className="theme-dark relative overflow-hidden bg-canvas pb-14 pt-14 sm:pt-16 lg:pb-20 lg:pt-20">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/80" />
-          <div className="absolute inset-0 mx-auto hidden max-w-[var(--container-content)] px-10 lg:block">
-            <div className="grid h-full grid-cols-12 gap-10">
-              {Array.from({ length: 12 }).map((_, index) => (
-                <span
-                  key={index}
-                  className="border-l border-white/[0.045] last:border-r"
-                />
-              ))}
-            </div>
+      <section className="border-b border-border bg-canvas pb-12 pt-12 sm:pt-14 lg:pb-16 lg:pt-16">
+        <Container>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p className="flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
+              <span aria-hidden="true" className="h-px w-8 bg-terracotta" />
+              Portfolio &amp; Reference Architectures
+            </p>
+            <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-ink-muted">
+              Selected index
+            </p>
           </div>
-        </div>
 
-        <Container className="relative">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-8">
-              <div className="flex items-center gap-4">
-                <span aria-hidden="true" className="h-6 w-px bg-gold" />
-                <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-                  Portfolio &amp; Reference Architectures
-                </p>
-              </div>
-              <h1 className="mt-5 max-w-3xl font-display text-4xl font-medium leading-[1.03] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.75rem]">
+              <h1 className="font-display text-4xl font-medium leading-[1.02] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[4.25rem]">
                 Software systems designed for operational clarity.
               </h1>
-              <p className="mt-6 max-w-2xl text-base leading-[1.7] text-ink-secondary sm:text-lg">
+            </div>
+            <div className="lg:col-span-4 lg:border-l lg:border-border lg:pl-8">
+              <p className="text-base leading-[1.7] text-ink-secondary">
                 Below are internal product concepts and reference architectures
                 created by our engineering team to demonstrate domain modeling,
                 workflow design, and full-stack execution across industries.
               </p>
             </div>
+          </div>
 
-            <aside className="lg:col-span-4 lg:border-l lg:border-navy-line/80 lg:pl-6">
-              <p className="flex items-center gap-2.5 text-sm font-medium text-ink">
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gold" />
-                Portfolio index
-              </p>
-              <div className="mt-4 grid grid-cols-3 gap-4 border-t border-navy-line/80 pt-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-navy-line/70">
-                {WORK_FACTS.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="lg:py-2.5 lg:first:pt-0 lg:last:pb-0"
-                  >
-                    <p className="font-display text-xl leading-none tracking-[-0.02em] text-ink sm:text-2xl">
-                      {fact.value}
-                    </p>
-                    <p className="mt-1.5 font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
-                      {fact.label}
-                    </p>
-                  </div>
-                ))}
+          <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-ink/15 pt-6 lg:mt-12">
+            {WORK_FACTS.map((fact) => (
+              <div key={fact.label} className="flex items-baseline gap-3">
+                <span className="font-display text-3xl font-medium leading-none tracking-[-0.03em] text-ink sm:text-[2.25rem]">
+                  {fact.value}
+                </span>
+                <span className="font-sans text-[11px] uppercase tracking-[0.12em] text-ink-muted">
+                  {fact.label}
+                </span>
               </div>
-            </aside>
+            ))}
           </div>
         </Container>
       </section>
 
-      <section className="bg-canvas py-14 lg:py-20">
+      <section className="bg-canvas pb-16 pt-10 lg:pb-24 lg:pt-12">
         <Container>
           <WorkFilterClient />
         </Container>

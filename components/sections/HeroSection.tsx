@@ -32,7 +32,7 @@ export function HeroSection() {
     PROJECTS[0];
 
   return (
-    <section className="theme-dark relative -mt-[var(--header-height)] bg-canvas pt-[calc(var(--header-height)+clamp(1.75rem,4.5vh,3rem))]">
+    <section className="theme-dark relative -mt-[var(--header-height)] bg-canvas pb-16 pt-[calc(var(--header-height)+clamp(1.75rem,4.5vh,3rem))] lg:pb-24">
       {/* Backdrop: faint column hairlines + subtle depth gradient */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/80" />
@@ -161,10 +161,10 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Full-width featured project showcase, overlapping the next section */}
+        {/* Full-width featured project showcase */}
         <div
           style={enterAt(540)}
-          className="hero-fade relative z-10 -mb-10 mt-8 lg:-mb-20 lg:mt-10"
+          className="hero-fade relative mt-8 lg:mt-10"
         >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
             <p className="text-ink-muted">
@@ -183,13 +183,8 @@ export function HeroSection() {
           <Link
             href={`/work/${featured.slug}`}
             aria-label={`View case study: ${featured.title}`}
-            className="group relative block"
+            className="group block"
           >
-            {/* Offset outline: one restrained signature detail */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full rounded-[10px] border border-gold/40 sm:block"
-            />
             <ProjectPreview
               src={featured.imageSrc}
               alt={featured.imageAlt}
@@ -198,7 +193,6 @@ export function HeroSection() {
               frameLabel={`devcraft.studio/work/${featured.slug}`}
               aspectClass="aspect-[2/1]"
               sizes="(max-width: 1280px) 100vw, 1200px"
-              className="relative"
             />
           </Link>
         </div>
