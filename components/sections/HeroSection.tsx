@@ -41,8 +41,21 @@ export function HeroSection() {
       {/* Clean matte navy canvas ending ~77% down so the product frame crosses into warm cream */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[14%] top-0 bg-gradient-to-b from-[#14283b] to-[#0f2030] sm:bottom-[19%] lg:bottom-[23%]"
-      />
+        className="pointer-events-none absolute inset-x-0 bottom-[14%] top-0 overflow-hidden bg-gradient-to-b from-[#14283b] to-[#0f2030] sm:bottom-[19%] lg:bottom-[23%]"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(246,244,239,0.075) 1px, transparent 1px), linear-gradient(to bottom, rgba(246,244,239,0.075) 1px, transparent 1px)",
+            backgroundSize: "96px 96px",
+            maskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
+          }}
+        />
+      </div>
 
       <Container className="relative">
         {/* Eyebrow row */}

@@ -61,10 +61,27 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
   return (
     <>
       {/* Balanced top row: left headline/copy/CTA + right interactive project switcher */}
-      <div className="mt-5 grid grid-cols-1 gap-8 lg:mt-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+      <div className="mt-5 grid grid-cols-1 gap-8 lg:mt-6 lg:grid-cols-12 lg:items-stretch lg:gap-10">
         <div className="lg:col-span-7">{children}</div>
 
-        <aside className="hero-fade lg:col-span-5" style={{ "--enter-delay": "360ms" } as React.CSSProperties}>
+        <aside
+          className="hero-fade flex flex-col justify-between gap-6 lg:col-span-5"
+          style={{ "--enter-delay": "360ms" } as React.CSSProperties}
+        >
+          <div className="hidden border-t border-white/12 pt-4 lg:block">
+            <div className="flex items-center justify-between gap-4">
+              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-light">
+                Featured Systems
+              </p>
+              <span className="font-sans text-[11px] tabular-nums text-slate-muted">
+                0{projects.length} platforms
+              </span>
+            </div>
+            <p className="mt-2.5 max-w-sm text-sm leading-[1.6] text-ivory-muted">
+              Production platforms engineered for real operational workflows. Select a system to preview its interface below.
+            </p>
+          </div>
+
           <div className="border-t border-white/12" role="tablist" aria-label="Featured projects preview">
             {projects.map((project, idx) => {
               const isActive = project.slug === active.slug;
