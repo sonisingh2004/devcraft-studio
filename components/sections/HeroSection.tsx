@@ -2,156 +2,120 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PROJECTS } from "@/data/projects";
 import { Container } from "@/components/ui/Container";
-import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
-import { ProjectPreview } from "@/components/previews/ProjectPreview";
+import {
+  HeroInteractive,
+  type HeroProjectItem,
+} from "@/components/sections/HeroShowcase";
+
+const HERO_PROJECTS_META = [
+  { slug: "core-banking-management-system", label: "Banking" },
+  { slug: "hr-management-system", label: "HRMS" },
+  { slug: "compliance-management-system", label: "Compliance" },
+  { slug: "eduodisha-education-platform", label: "Education" },
+] as const;
 
 function enterAt(delayMs: number): CSSProperties {
   return { "--enter-delay": `${delayMs}ms` } as CSSProperties;
 }
 
 export function HeroSection() {
-  const featured =
-    PROJECTS.find((project) => project.slug === "core-banking-management-system") ??
-    PROJECTS[0];
+  const heroProjects: HeroProjectItem[] = HERO_PROJECTS_META.map(
+    ({ slug, label }): HeroProjectItem | null => {
+      const p = PROJECTS.find((item) => item.slug === slug);
+      if (!p) return null;
+      return {
+        slug: p.slug,
+        title: p.title,
+        shortTitle: p.shortTitle,
+        label,
+        classification: p.classification,
+        src: p.imageSrc,
+        alt: p.imageAlt,
+      };
+    }
+  ).filter((p): p is HeroProjectItem => p !== null);
 
   return (
-    <section className="theme-dark relative -mt-[var(--header-height)] bg-canvas pb-12 pt-[calc(var(--header-height)+clamp(1.5rem,4vh,2.5rem))] lg:pb-16">
-      {/* Backdrop: faint column hairlines + subtle depth gradient */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/80" />
-        <div className="absolute inset-0 mx-auto hidden max-w-[var(--container-content)] px-10 lg:block">
-          <div className="grid h-full grid-cols-12 gap-10">
-            {Array.from({ length: 12 }).map((_, index) => (
-              <span
-                key={index}
-                className="border-l border-white/[0.045] last:border-r"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+    <section className="relative -mt-[var(--header-height)] bg-ivory pb-8 pt-[calc(var(--header-height)+clamp(1.5rem,3.5vh,2.5rem))] lg:pb-12">
+      {/* Clean matte navy canvas ending ~77% down so the product frame crosses into warm cream */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-[14%] top-0 bg-gradient-to-b from-[#14283b] to-[#0f2030] sm:bottom-[19%] lg:bottom-[23%]"
+      />
 
       <Container className="relative">
+        {/* Eyebrow row */}
         <div
           style={enterAt(0)}
           className="hero-fade flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
         >
-          <div className="flex items-center gap-4">
-            <span aria-hidden="true" className="h-6 w-px bg-gold" />
-            <p className="text-sm font-medium tracking-[0.01em] text-accent">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-6 bg-gold/80" />
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-light">
               Independent software development studio
             </p>
           </div>
-          <p className="flex items-center gap-2.5 text-sm font-medium text-ink">
-            <span aria-hidden="true" className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-[#4ADE80]/50" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4ADE80]" />
-            </span>
-            Available for new projects
+          <p className="font-sans text-xs text-slate-muted">
+            India &middot; Remote worldwide
           </p>
         </div>
 
-        <div className="mt-6">
-          <h1 className="hero-title max-w-4xl">
+        <HeroInteractive projects={heroProjects}>
+          <h1 className="hero-title text-ivory">
             <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-              <span style={enterAt(120)} className="hero-rise block">
+              <span style={enterAt(100)} className="hero-rise block">
                 Digital ideas.
               </span>
             </span>
             <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-              <span style={enterAt(240)} className="hero-rise block">
+              <span style={enterAt(210)} className="hero-rise block">
                 Built into{" "}
-                <span className="serif-accent text-[1.12em] leading-[0.9] text-terracotta">
+                <span className="serif-accent text-[1.12em] leading-[0.9] text-[#d68666]">
                   reality.
                 </span>
               </span>
             </span>
           </h1>
-        </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-7 border-t border-navy-line/80 pt-6 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-7">
-          <div className="lg:col-span-7">
-            <p
-              style={enterAt(360)}
-              className="hero-fade max-w-xl text-lg leading-[1.6] text-ink-secondary sm:text-xl"
-            >
-              We design and develop custom websites, web applications, and
-              business platforms that solve real problems and help businesses
-              move forward.
-            </p>
-            <p
-              style={enterAt(420)}
-              className="hero-fade mt-5 text-sm text-ink-muted"
-            >
-              You own the code &middot; Weekly demos &middot; Reply within 1 business day
-            </p>
-          </div>
+          <p
+            style={enterAt(300)}
+            className="hero-fade mt-5 max-w-xl text-base leading-[1.65] text-ivory-muted sm:text-lg"
+          >
+            We design and build custom websites, web applications, and business
+            platforms that solve real operational problems and scale cleanly.
+          </p>
 
           <div
-            style={enterAt(460)}
-            className="hero-fade flex flex-col items-start gap-3 lg:col-span-5 lg:items-end"
+            style={enterAt(370)}
+            className="hero-fade mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
           >
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink
-                href="/contact"
-                variant="primary"
-                size="xl"
-                className="group"
-              >
-                Start a Project
-                <span className="ml-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-navy/10 transition-colors duration-200 group-hover:bg-navy/20">
-                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
-                </span>
-              </ButtonLink>
-              <Link
-                href="/work"
-                className="group/link inline-flex items-center gap-2 text-[15px] font-medium text-ink-secondary transition-colors duration-150 hover:text-ink"
-              >
-                <span className="border-b border-navy-stroke pb-0.5 transition-colors duration-150 group-hover/link:border-ink">
-                  Explore Our Work
-                </span>
-                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Full-width featured project showcase */}
-        <div
-          style={enterAt(540)}
-          className="hero-fade relative mt-8 lg:mt-10"
-        >
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
-            <p className="text-ink-muted">
-              Featured concept &middot;{" "}
-              <span className="text-ink-secondary">{featured.title}</span>
-            </p>
             <Link
-              href={`/work/${featured.slug}`}
-              className="group/link inline-flex items-center gap-1.5 text-ink-secondary transition-colors duration-150 hover:text-ink"
+              href="/contact"
+              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-[4px] bg-[#A65536] px-6 text-[15px] font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
             >
-              <span>View case study</span>
-              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
+              <span>Start a Project</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
+            </Link>
+
+            <Link
+              href="/work"
+              className="group/link inline-flex items-center gap-2 text-[15px] font-medium text-ivory-muted transition-colors duration-150 hover:text-ivory"
+            >
+              <span className="border-b border-white/25 pb-0.5 transition-colors duration-150 group-hover/link:border-ivory">
+                Explore Our Work
+              </span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
             </Link>
           </div>
 
-          <Link
-            href={`/work/${featured.slug}`}
-            aria-label={`View case study: ${featured.title}`}
-            className="group block"
+          <p
+            style={enterAt(420)}
+            className="hero-fade mt-4 text-xs tracking-[0.01em] text-slate-muted"
           >
-            <ProjectPreview
-              src={featured.imageSrc}
-              alt={featured.imageAlt}
-              priority
-              framed
-              frameLabel={`devcraft.studio/work/${featured.slug}`}
-              aspectClass="aspect-[2/1]"
-              sizes="(max-width: 1280px) 100vw, 1200px"
-            />
-          </Link>
-        </div>
+            You own the code &middot; Weekly demos &middot; Reply within 1 business day
+          </p>
+        </HeroInteractive>
       </Container>
     </section>
   );

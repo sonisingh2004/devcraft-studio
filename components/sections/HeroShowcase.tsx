@@ -1,0 +1,181 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRightIcon } from "@/components/ui/Icons";
+
+export interface HeroProjectItem {
+  slug: string;
+  title: string;
+  shortTitle: string;
+  label: string;
+  classification: string;
+  src: string;
+  alt: string;
+}
+
+interface HeroInteractiveProps {
+  projects: HeroProjectItem[];
+  children: React.ReactNode;
+}
+
+export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
+  const [activeSlug, setActiveSlug] = useState(projects[0].slug);
+  const frameRef = useRef<HTMLDivElement | null>(null);
+
+  const active =
+    projects.find((item) => item.slug === activeSlug) ?? projects[0];
+
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const progress = Math.min(Math.max(window.scrollY / 520, 0), 1);
+      const liftY = -16 * progress;
+      const scale = 1 - 0.015 * progress;
+      el.style.transform = `translate3d(0, ${liftY}px, 0) scale(${scale})`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  return (
+    <>
+      {/* Balanced top row: left headline/copy/CTA + right interactive project switcher */}
+      <div className="mt-5 grid grid-cols-1 gap-8 lg:mt-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <div className="lg:col-span-7">{children}</div>
+
+        <aside className="hero-fade lg:col-span-5" style={{ "--enter-delay": "360ms" } as React.CSSProperties}>
+          <div className="border-t border-white/12" role="tablist" aria-label="Featured projects preview">
+            {projects.map((project, idx) => {
+              const isActive = project.slug === active.slug;
+              return (
+                <button
+                  key={project.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveSlug(project.slug)}
+                  className={`group flex w-full cursor-pointer items-baseline justify-between gap-4 border-b py-3.5 text-left transition-colors duration-200 ${
+                    isActive
+                      ? "border-[#d68666] text-ivory"
+                      : "border-white/12 text-ivory-muted hover:border-white/30 hover:text-ivory"
+                  }`}
+                >
+                  <div className="flex min-w-0 items-baseline gap-4">
+                    <span
+                      className={`font-sans text-[11px] tabular-nums transition-colors ${
+                        isActive ? "text-[#d68666]" : "text-slate-muted"
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="truncate font-display text-[17px] font-medium tracking-[-0.015em]">
+                      {project.shortTitle}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`shrink-0 font-sans text-[11px] transition-colors ${
+                      isActive ? "text-ivory-muted" : "text-slate-muted/80"
+                    }`}
+                  >
+                    {project.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+      </div>
+
+      {/* Product showcase frame crossing the navy-to-cream seam */}
+      <div
+        ref={frameRef}
+        style={{ "--enter-delay": "460ms" } as React.CSSProperties}
+        className="hero-fade relative mt-7 will-change-transform lg:mt-9"
+      >
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+          <p className="text-ivory-muted">
+            <span className="font-medium text-ivory">{active.title}</span>
+            <span className="mx-2 text-navy-stroke">&middot;</span>
+            <span className="text-slate-muted">{active.classification}</span>
+          </p>
+          <Link
+            href={`/work/${active.slug}`}
+            className="group/link inline-flex items-center gap-1.5 text-ivory-muted transition-colors duration-150 hover:text-ivory"
+          >
+            <span>View case study</span>
+            <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
+          </Link>
+        </div>
+
+        <Link
+          href={`/work/${active.slug}`}
+          aria-label={`View case study: ${active.title}`}
+          className="group relative block overflow-hidden rounded-[8px] border border-white/12 bg-[#0f2030] shadow-[0_32px_68px_-22px_rgba(9,20,31,0.52)] transition-shadow duration-300 ease-brand hover:shadow-[0_38px_78px_-22px_rgba(9,20,31,0.62)]"
+        >
+          <div
+            aria-hidden="true"
+            className="relative flex items-center justify-between border-b border-white/10 bg-[#0f2030] px-4 py-2.5"
+          >
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/18" />
+            </div>
+
+            <span className="absolute left-1/2 hidden max-w-[58%] -translate-x-1/2 truncate font-sans text-[11px] leading-[1.45] tracking-[0.01em] text-slate-muted sm:inline-block">
+              devcraft.studio/work/{active.slug}
+            </span>
+
+            <span className="font-sans text-[11px] text-slate-muted/80 transition-colors duration-200 group-hover:text-ivory">
+              Open &rarr;
+            </span>
+          </div>
+
+          <div className="relative aspect-[19/10] w-full overflow-hidden bg-navy-deep">
+            {projects.map((project) => {
+              const isActive = project.slug === active.slug;
+              return (
+                <Image
+                  key={project.slug}
+                  src={project.src}
+                  alt={project.alt}
+                  fill
+                  priority={project.slug === projects[0].slug}
+                  unoptimized
+                  sizes="(max-width: 1280px) 100vw, 1200px"
+                  className={`object-cover object-top transition-[opacity,transform] duration-500 ease-brand ${
+                    isActive
+                      ? "opacity-100 group-hover:scale-[1.015]"
+                      : "pointer-events-none opacity-0"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        </Link>
+      </div>
+    </>
+  );
+}

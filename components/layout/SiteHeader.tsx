@@ -83,10 +83,20 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <div className="hidden lg:block">
-            <ButtonLink href="/contact" variant="primary" size="sm">
-              Start a Project
-              <ArrowRightIcon className="h-3.5 w-3.5" />
-            </ButtonLink>
+            {transparent ? (
+              <Link
+                href="/contact"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-white/25 bg-transparent px-4 text-sm font-medium text-ivory transition-colors duration-200 hover:border-white/60 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                <span>Start a Project</span>
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </Link>
+            ) : (
+              <ButtonLink href="/contact" variant="primary" size="sm">
+                Start a Project
+                <ArrowRightIcon className="h-3.5 w-3.5" />
+              </ButtonLink>
+            )}
           </div>
           <MobileNav open={menuOpen} onOpenChange={setMenuOpen} />
         </div>
