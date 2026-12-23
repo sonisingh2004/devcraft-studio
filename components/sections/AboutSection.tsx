@@ -19,9 +19,9 @@ const ABOUT_DETAILS = [
 
 export function AboutSection() {
   return (
-    <section className="border-b border-border bg-canvas py-20 lg:py-28">
+    <section className="border-b border-border bg-canvas py-14 lg:py-20">
       <Container>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
               {ABOUT_COPY.eyebrow}
@@ -50,7 +50,7 @@ export function AboutSection() {
               </p>
             </Reveal>
 
-            <div className="mt-9 grid grid-cols-1 gap-8 border-t border-ink/15 pt-8 sm:grid-cols-2">
+            <div className="mt-7 grid grid-cols-1 gap-6 border-t border-ink/15 pt-6 sm:grid-cols-2">
               {ABOUT_DETAILS.map((detail, idx) => (
                 <Reveal key={detail.title} delayMs={60 + idx * 60}>
                   <div>

@@ -7,7 +7,7 @@ import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 export function FinalCtaSection() {
   return (
-    <section className="theme-dark border-b border-navy-line bg-canvas py-24 lg:py-32">
+    <section className="theme-dark border-b border-navy-line bg-canvas py-16 lg:py-24">
       <Container>
         <Reveal>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">

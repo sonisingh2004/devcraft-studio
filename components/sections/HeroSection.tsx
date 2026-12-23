@@ -32,7 +32,7 @@ export function HeroSection() {
     PROJECTS[0];
 
   return (
-    <section className="theme-dark relative -mt-[var(--header-height)] bg-canvas pb-16 pt-[calc(var(--header-height)+clamp(1.75rem,4.5vh,3rem))] lg:pb-24">
+    <section className="theme-dark relative -mt-[var(--header-height)] bg-canvas pb-12 pt-[calc(var(--header-height)+clamp(1.5rem,4vh,2.5rem))] lg:pb-16">
       {/* Backdrop: faint column hairlines + subtle depth gradient */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/80" />

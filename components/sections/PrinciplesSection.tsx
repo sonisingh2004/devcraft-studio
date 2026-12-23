@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function PrinciplesSection() {
   return (
-    <section className="border-b border-border bg-surface py-20 lg:py-28">
+    <section className="border-b border-border bg-surface py-14 lg:py-20">
       <Container>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -23,7 +23,7 @@ export function PrinciplesSection() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2">
           {WORKING_PRINCIPLES.map((principle, idx) => (
             <Reveal key={principle.number} delayMs={idx * 40}>
               <article className="group border-t border-ink/20 pt-6 transition-colors duration-200 hover:border-terracotta">

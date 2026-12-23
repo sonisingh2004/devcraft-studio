@@ -15,7 +15,7 @@ export function SelectedProjectsSection() {
   ];
 
   return (
-    <section className="border-b border-border bg-subtle/40 py-20 lg:py-28">
+    <section className="border-b border-border bg-subtle/40 py-14 lg:py-20">
       <Container>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -43,8 +43,8 @@ export function SelectedProjectsSection() {
         </div>
 
         {/* Lead Case Study */}
-        <Reveal className="mt-14">
-          <article className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+        <Reveal className="mt-10">
+          <article className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="lg:col-span-8">
               <Link
                 href={`/work/${lead.slug}`}
@@ -92,12 +92,12 @@ export function SelectedProjectsSection() {
         </Reveal>
 
         {/* Remaining Projects, staggered editorial grid */}
-        <div className="mt-20 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
           {gridProjects.map((project, idx) => (
             <Reveal
               key={project.slug}
               delayMs={(idx % 2) * 60}
-              className={idx % 2 === 1 ? "md:mt-16" : ""}
+              className={idx % 2 === 1 ? "md:mt-8" : ""}
             >
               <article className="group flex flex-col">
                 <Link

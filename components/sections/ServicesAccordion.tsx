@@ -61,9 +61,9 @@ export function ServicesAccordion({ intro }: ServicesAccordionProps) {
   );
 
   return (
-    <div className="py-20 lg:py-28">
+    <div className="py-14 lg:py-20">
       <Container>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-28">
               {intro}
@@ -97,7 +97,7 @@ export function ServicesAccordion({ intro }: ServicesAccordionProps) {
                     itemRefs.current[idx] = el;
                   }}
                   data-service-id={service.id}
-                  className="py-6 sm:py-7"
+                  className="py-5 sm:py-5"
                 >
                   <button
                     type="button"

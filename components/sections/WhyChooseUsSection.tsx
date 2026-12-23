@@ -6,7 +6,7 @@ import { ArrowRightIcon } from "@/components/ui/Icons";
 
 export function WhyChooseUsSection() {
   return (
-    <section className="theme-dark bg-canvas py-20 lg:py-28">
+    <section className="theme-dark bg-canvas py-14 lg:py-20">
       <Container>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -33,12 +33,12 @@ export function WhyChooseUsSection() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[4px] border border-white/12 bg-white/12 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[4px] border border-white/12 bg-white/12 md:grid-cols-2 lg:grid-cols-3">
           {WHY_CHOOSE_US.map((strength, idx) => (
             <Reveal
               key={strength.title}
               delayMs={idx * 40}
-              className="h-full bg-canvas p-7 sm:p-8"
+              className="h-full bg-canvas p-6 sm:p-7"
             >
               <article className="group flex h-full flex-col justify-between">
                 <div>
