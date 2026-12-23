@@ -1,26 +1,10 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { SITE_CONFIG } from "@/data/agency";
 import { PROJECTS } from "@/data/projects";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { ProjectPreview } from "@/components/previews/ProjectPreview";
-
-const HERO_FACTS = [
-  {
-    value: String(PROJECTS.length).padStart(2, "0"),
-    label: "Platform concepts",
-  },
-  {
-    value: "Dedicated",
-    label: "Engineering team",
-  },
-  {
-    value: "100%",
-    label: "Code ownership",
-  },
-];
 
 function enterAt(delayMs: number): CSSProperties {
   return { "--enter-delay": `${delayMs}ms` } as CSSProperties;
@@ -68,8 +52,8 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-7 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <h1 className="hero-title lg:col-span-9">
+        <div className="mt-6">
+          <h1 className="hero-title max-w-4xl">
             <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
               <span style={enterAt(120)} className="hero-rise block">
                 Digital ideas.
@@ -84,27 +68,6 @@ export function HeroSection() {
               </span>
             </span>
           </h1>
-
-          <aside
-            style={enterAt(300)}
-            className="hero-fade lg:col-span-3 lg:border-l lg:border-navy-line/80 lg:pl-6"
-          >
-            <div className="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-navy-line/70">
-              {HERO_FACTS.map((fact) => (
-                <div
-                  key={fact.label}
-                  className="lg:py-2.5 lg:first:pt-0 lg:last:pb-0"
-                >
-                  <p className="font-display text-xl leading-none tracking-[-0.02em] text-ink sm:text-2xl">
-                    {fact.value}
-                  </p>
-                  <p className="mt-1.5 font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
-                    {fact.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </aside>
         </div>
 
         <div className="mt-7 grid grid-cols-1 gap-7 border-t border-navy-line/80 pt-6 lg:mt-8 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-7">
@@ -117,16 +80,12 @@ export function HeroSection() {
               business platforms that solve real problems and help businesses
               move forward.
             </p>
-            <div
+            <p
               style={enterAt(420)}
-              className="hero-fade mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-ink-secondary"
+              className="hero-fade mt-5 text-sm text-ink-muted"
             >
-              <span>Thoughtful planning.</span>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold/80" />
-              <span>Reliable engineering.</span>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold/80" />
-              <span>Clear communication.</span>
-            </div>
+              You own the code &middot; Weekly demos &middot; Reply within 1 business day
+            </p>
           </div>
 
           <div
@@ -155,9 +114,6 @@ export function HeroSection() {
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
               </Link>
             </div>
-            <p className="text-xs text-ink-muted">
-              Replies {SITE_CONFIG.responseSla.toLowerCase()}
-            </p>
           </div>
         </div>
 

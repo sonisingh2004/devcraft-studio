@@ -9,7 +9,7 @@ export function ServicesSection() {
         Services
       </p>
       <h2 className="section-title mt-4">
-        Engineering scoped around outcomes, not bloated retainers.
+        Engineering scoped around real outcomes.
       </h2>
       <p className="mt-4 text-sm leading-[1.7] text-ink-secondary sm:text-base">
         Scroll through each discipline—or select any row—to see what we

@@ -77,17 +77,10 @@ export function CapabilitiesSection() {
                     {item.description}
                   </p>
 
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                    <div className="flex flex-wrap gap-1.5">
-                      {item.focusAreas.map((area) => (
-                        <span
-                          key={area}
-                          className="rounded-[3px] border border-border bg-canvas/80 px-2.5 py-1 font-sans text-[11px] leading-[1.4] tracking-[0.01em] text-ink-muted transition-colors duration-300 group-hover:border-terracotta/30 group-hover:bg-ivory group-hover:text-ink"
-                        >
-                          {area}
-                        </span>
-                      ))}
-                    </div>
+                  <div className="mt-auto border-t border-border/70 pt-4">
+                    <p className="font-sans text-[12px] leading-[1.5] tracking-[0.01em] text-ink-muted transition-colors duration-300 group-hover:text-ink-secondary">
+                      {item.focusAreas.join(" · ")}
+                    </p>
                   </div>
                 </Link>
               </Reveal>

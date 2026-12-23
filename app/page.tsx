@@ -4,9 +4,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { SelectedProjectsSection } from "@/components/sections/SelectedProjectsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { WhyChooseUsSection } from "@/components/sections/WhyChooseUsSection";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { PrinciplesSection } from "@/components/sections/PrinciplesSection";
+import { StudioOverviewSection } from "@/components/sections/StudioOverviewSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
@@ -22,9 +20,7 @@ export default function HomePage() {
       <CapabilitiesSection />
       <SelectedProjectsSection />
       <ServicesSection />
-      <WhyChooseUsSection />
-      <AboutSection />
-      <PrinciplesSection />
+      <StudioOverviewSection />
       <FinalCtaSection />
     </>
   );
