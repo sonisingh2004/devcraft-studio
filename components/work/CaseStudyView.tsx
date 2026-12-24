@@ -19,27 +19,30 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
 
   return (
     <>
-      {/* Centered case-study hero */}
-      <section className="theme-dark relative bg-canvas pb-16 pt-10 sm:pt-12 lg:pb-24">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-deep/80" />
-          <div className="absolute inset-0 mx-auto hidden max-w-[var(--container-content)] px-10 lg:block">
-            <div className="grid h-full grid-cols-12 gap-10">
-              {Array.from({ length: 12 }).map((_, index) => (
-                <span
-                  key={index}
-                  className="border-l border-white/[0.045] last:border-r"
-                />
-              ))}
-            </div>
-          </div>
+      {/* Split case-study hero */}
+      <section className="theme-dark relative -mt-[var(--header-height)] overflow-hidden border-b border-navy-line bg-gradient-to-b from-[#14283b] to-[#0f2030] pb-12 pt-[calc(var(--header-height)+1.75rem)] lg:pb-16 lg:pt-[calc(var(--header-height)+2.25rem)]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-24 left-1/4 h-[420px] w-[580px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(72,130,184,0.24),transparent_68%)] blur-2xl" />
+          <div className="absolute right-[6%] top-[10%] h-[360px] w-[480px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(214,134,102,0.16),transparent_68%)] blur-2xl" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(220,232,245,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(220,232,245,0.06) 1px, transparent 1px)",
+              backgroundSize: "96px 96px",
+              maskImage:
+                "radial-gradient(ellipse 85% 80% at 50% 45%, black 20%, transparent 100%)",
+              WebkitMaskImage:
+                "radial-gradient(ellipse 85% 80% at 50% 45%, black 20%, transparent 100%)",
+            }}
+          />
         </div>
 
         <Container className="relative">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
             <Link
               href="/work"
-              className="group inline-flex items-center gap-2 font-sans text-xs text-ink-secondary transition-colors hover:text-ink"
+              className="group inline-flex items-center gap-2 font-sans text-xs text-ivory-muted transition-colors hover:text-ivory"
             >
               <span
                 aria-hidden="true"
@@ -49,60 +52,58 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
               </span>
               <span>Back to All Work</span>
             </Link>
-            <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-gold/80">
+            <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-gold-light">
               Case Study
             </p>
           </div>
 
-          <div className="mx-auto mt-12 max-w-4xl text-center lg:mt-16">
-            <p className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-              <span>{project.category}</span>
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold/70" />
-              <span className="text-ink-muted">{project.classification}</span>
-            </p>
-            <h1 className="mt-5 font-display text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.75rem]">
-              {project.title}
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-[1.7] text-ink-secondary sm:text-lg">
-              {project.tagline}
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-              <ButtonLink
-                href="/contact"
-                variant="primary"
-                size="lg"
-                className="group"
-              >
-                Discuss a Similar Build
-                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
-              </ButtonLink>
-              <Link
-                href="/work"
-                className="group/link inline-flex items-center gap-2 text-[15px] font-medium text-ink-secondary transition-colors duration-150 hover:text-ink"
-              >
-                <span className="border-b border-navy-stroke pb-0.5 transition-colors duration-150 group-hover/link:border-ink">
-                  All Projects
-                </span>
-              </Link>
-            </div>
-          </div>
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:mt-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#d68666]">
+                <span>{project.category}</span>
+                <span aria-hidden="true" className="h-1 w-1 rounded-full bg-gold/70" />
+                <span className="text-slate-muted">{project.classification}</span>
+              </p>
 
-          {/* Hero screenshot */}
-          <div className="relative mt-12 lg:mt-16">
-            <div className="relative">
-              <span
+              <h1 className="mt-4 font-display text-3xl font-medium leading-[1.06] tracking-[-0.03em] text-ivory sm:text-4xl lg:text-[2.85rem]">
+                {project.title}
+              </h1>
+
+              <p className="mt-4 text-sm leading-[1.7] text-ivory-muted sm:text-base">
+                {project.tagline}
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Link
+                  href="/contact"
+                  className="group inline-flex h-11 items-center justify-center gap-2.5 rounded-[8px] bg-[#A65536] px-5 text-sm font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                >
+                  <span>Discuss a Similar Build</span>
+                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
+                </Link>
+                <Link
+                  href="/work"
+                  className="inline-flex items-center border-b border-white/25 pb-0.5 text-sm font-medium text-ivory-muted transition-colors duration-150 hover:border-ivory hover:text-ivory"
+                >
+                  All Projects
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative lg:col-span-7">
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full rounded-[10px] border border-gold/35 sm:block"
+                className="pointer-events-none absolute -inset-4 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(214,134,102,0.16),rgba(72,130,184,0.18)_50%,transparent_75%)] blur-2xl"
               />
               <ProjectPreview
                 src={project.imageSrc}
                 alt={project.imageAlt}
                 priority
                 framed
-                frameLabel={`devcraft.studio/work/${project.slug}`}
+                frameLabel={project.shortTitle}
                 aspectClass="aspect-[2/1]"
-                sizes="(max-width: 1280px) 100vw, 1200px"
-                className="relative"
+                sizes="(max-width: 1024px) 100vw, 720px"
+                className="relative shadow-[0_24px_56px_-18px_rgba(6,14,22,0.72)]"
               />
             </div>
           </div>
@@ -110,15 +111,15 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
       </section>
 
       {/* Case-study body */}
-      <section className="bg-canvas pb-16 pt-14 sm:pt-16 lg:pb-24 lg:pt-20">
+      <section className="bg-canvas pb-16 pt-12 sm:pt-14 lg:pb-24 lg:pt-16">
         <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="space-y-14 lg:col-span-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="space-y-12 lg:col-span-8">
               <div>
                 <h2 className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
                   01 &middot; Overview
                 </h2>
-                <p className="mt-4 text-lg leading-[1.75] text-ink sm:text-xl sm:leading-[1.7]">
+                <p className="mt-3.5 text-base leading-[1.75] text-ink sm:text-[17px]">
                   {project.overview}
                 </p>
               </div>

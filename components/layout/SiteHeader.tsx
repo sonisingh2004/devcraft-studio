@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/data/agency";
 import { Container } from "@/components/ui/Container";
-import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { MobileNav } from "@/components/layout/MobileNav";
 
@@ -23,8 +22,9 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const isHome = pathname === "/";
-  const transparent = isHome && !scrolled;
+  const hasDarkHero =
+    pathname === "/" || pathname === "/work" || pathname.startsWith("/work/");
+  const transparent = hasDarkHero && !scrolled;
 
   const isActive = (href: string) => {
     if (href.includes("#")) return false;
@@ -88,16 +88,19 @@ export function SiteHeader() {
             {transparent ? (
               <Link
                 href="/contact"
-                className="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-white/25 bg-transparent px-4 text-sm font-medium text-ivory transition-colors duration-200 hover:border-white/60 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] border border-white/25 bg-transparent px-4 text-sm font-medium text-ivory transition-colors duration-200 hover:border-white/60 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 <span>Start a Project</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
               </Link>
             ) : (
-              <ButtonLink href="/contact" variant="primary" size="sm">
-                Start a Project
+              <Link
+                href="/contact"
+                className="inline-flex h-9 items-center gap-1.5 rounded-[8px] bg-[#A65536] px-4 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#93482C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                <span>Start a Project</span>
                 <ArrowRightIcon className="h-3.5 w-3.5" />
-              </ButtonLink>
+              </Link>
             )}
           </div>
           <MobileNav open={menuOpen} onOpenChange={setMenuOpen} />

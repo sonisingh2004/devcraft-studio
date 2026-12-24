@@ -59,21 +59,25 @@ export function StudioOverviewSection() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[4px] border border-white/12 bg-white/12 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[6px] border border-white/12 bg-white/12 md:grid-cols-2">
           {STUDIO_PILLARS.map((pillar, idx) => (
             <Reveal
               key={pillar.index}
-              delayMs={idx * 50}
-              className="h-full bg-canvas p-6 sm:p-8"
+              delayMs={idx * 90}
+              className="h-full bg-canvas"
             >
-              <article className="group flex h-full flex-col">
+              <article className="group relative flex h-full flex-col p-6 transition-colors duration-300 hover:bg-[#13283c] sm:p-8">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#d68666] to-gold transition-transform duration-300 ease-brand group-hover:scale-x-100"
+                />
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="font-sans text-xs font-medium tracking-[0.08em] text-gold/80">
+                  <span className="font-sans text-xs font-medium tracking-[0.08em] text-gold/80 transition-colors duration-200 group-hover:text-[#d68666]">
                     {pillar.index}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-white/20 transition-colors duration-200 group-hover:bg-gold"
+                    className="h-1.5 w-1.5 rounded-full bg-white/20 transition-all duration-300 group-hover:scale-125 group-hover:bg-[#d68666]"
                   />
                 </div>
                 <h3 className="mt-5 font-display text-2xl font-medium tracking-[-0.015em] text-white transition-colors duration-200 group-hover:text-gold sm:text-[1.55rem] sm:leading-[1.2]">

@@ -23,6 +23,7 @@ interface HeroInteractiveProps {
 export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
   const [activeSlug, setActiveSlug] = useState(projects[0].slug);
   const [isPaused, setIsPaused] = useState(false);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const frameRef = useRef<HTMLDivElement | null>(null);
 
   const active =
@@ -36,7 +37,7 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
       const currentIdx = projects.findIndex((p) => p.slug === active.slug);
       const nextIdx = (currentIdx + 1) % projects.length;
       setActiveSlug(projects[nextIdx].slug);
-    }, 5200);
+    }, 4200);
 
     return () => window.clearTimeout(timer);
   }, [active.slug, isPaused, projects]);
@@ -100,9 +101,14 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
             </p>
           </div>
 
-          <div className="border-t border-white/12" role="tablist" aria-label="Featured projects preview">
+          <div
+            className="overflow-hidden rounded-[8px] border border-white/12 bg-[#0c1b29]/75 px-4 shadow-[0_20px_48px_-18px_rgba(6,14,22,0.75)] backdrop-blur-md"
+            role="tablist"
+            aria-label="Featured projects preview"
+          >
             {projects.map((project, idx) => {
               const isActive = project.slug === active.slug;
+              const isLast = idx === projects.length - 1;
               return (
                 <button
                   key={project.slug}
@@ -110,10 +116,12 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveSlug(project.slug)}
-                  className={`group relative flex w-full cursor-pointer items-baseline justify-between gap-4 border-b py-3.5 text-left transition-colors duration-200 ${
+                  className={`group relative flex w-full cursor-pointer items-baseline justify-between gap-4 py-3.5 text-left transition-colors duration-200 ${
+                    isLast ? "" : "border-b"
+                  } ${
                     isActive
                       ? "border-white/15 text-ivory"
-                      : "border-white/12 text-ivory-muted hover:border-white/30 hover:text-ivory"
+                      : "border-white/10 text-ivory-muted hover:border-white/25 hover:text-ivory"
                   }`}
                 >
                   {isActive && (
@@ -121,7 +129,7 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
                       key={active.slug}
                       aria-hidden="true"
                       style={{ animationPlayState: isPaused ? "paused" : "running" }}
-                      className="hero-tab-progress pointer-events-none absolute inset-x-0 -bottom-px h-[2px] bg-[#d68666]"
+                      className="hero-tab-progress pointer-events-none absolute -inset-x-4 bottom-0 h-[2px] bg-[#d68666]"
                     />
                   )}
                   <div className="flex min-w-0 items-baseline gap-4">
@@ -157,7 +165,17 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
         style={{ "--enter-delay": "460ms" } as React.CSSProperties}
         className="hero-fade relative mt-7 will-change-transform lg:mt-9"
         onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        onMouseLeave={() => {
+          setIsPaused(false);
+          setTilt({ rx: 0, ry: 0 });
+        }}
+        onMouseMove={(e) => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          setTilt({ rx: -y * 3.5, ry: x * 3.5 });
+        }}
       >
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
           <p className="text-ivory-muted">
@@ -183,7 +201,10 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
         <Link
           href={`/work/${active.slug}`}
           aria-label={`View case study: ${active.title}`}
-          className="group relative block overflow-hidden rounded-[8px] border border-white/15 bg-[#0f2030] shadow-[0_32px_68px_-22px_rgba(9,20,31,0.52)] ring-1 ring-inset ring-white/[0.06] transition-shadow duration-300 ease-brand hover:shadow-[0_38px_78px_-22px_rgba(9,20,31,0.62)]"
+          style={{
+            transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+          }}
+          className="group relative block overflow-hidden rounded-[8px] border border-white/15 bg-[#0f2030] shadow-[0_32px_68px_-22px_rgba(9,20,31,0.52)] ring-1 ring-inset ring-white/[0.06] transition-[box-shadow,transform] duration-300 ease-out hover:shadow-[0_38px_78px_-22px_rgba(9,20,31,0.62)]"
         >
           <div
             aria-hidden="true"
@@ -218,7 +239,7 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
                   sizes="(max-width: 1280px) 100vw, 1200px"
                   className={`object-cover object-top transition-[opacity,transform] duration-500 ease-brand ${
                     isActive
-                      ? "translate-y-0 scale-100 opacity-100 group-hover:scale-[1.01]"
+                      ? "showcase-ken-burns opacity-100"
                       : "pointer-events-none translate-y-1.5 scale-[1.015] opacity-0"
                   }`}
                 />

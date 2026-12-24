@@ -4,6 +4,7 @@ import { PROJECTS } from "@/data/projects";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { HeroAmbientBackdrop } from "@/components/sections/HeroAmbientBackdrop";
+import { KineticHeadlineWord } from "@/components/sections/KineticHeadlineWord";
 import {
   HeroInteractive,
   type HeroProjectItem,
@@ -54,9 +55,13 @@ export function HeroSection() {
               Independent software development studio
             </p>
           </div>
-          <p className="font-sans text-xs text-slate-muted">
-            India &middot; Remote worldwide
-          </p>
+          <div className="flex items-center gap-2.5 font-sans text-xs text-slate-muted">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d68666] opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#d68666]" />
+            </span>
+            <span>Available for new projects &middot; India &amp; Remote</span>
+          </div>
         </div>
 
         <HeroInteractive projects={heroProjects}>
@@ -68,10 +73,7 @@ export function HeroSection() {
             </span>
             <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
               <span style={enterAt(210)} className="hero-rise block">
-                Built into{" "}
-                <span className="serif-accent text-[1.12em] leading-[0.9] text-[#d68666]">
-                  reality.
-                </span>
+                Built into <KineticHeadlineWord />
               </span>
             </span>
           </h1>
@@ -90,7 +92,7 @@ export function HeroSection() {
           >
             <Link
               href="/contact"
-              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-[4px] bg-[#A65536] px-6 text-[15px] font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-[8px] bg-[#A65536] px-6 text-[15px] font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
             >
               <span>Start a Project</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />

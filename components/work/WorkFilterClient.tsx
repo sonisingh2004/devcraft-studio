@@ -17,17 +17,16 @@ export function WorkFilterClient() {
       : PROJECTS.filter((project) => project.category === selectedCategory);
 
   const isSingle = filteredProjects.length === 1;
-  const isStaggered = filteredProjects.length > 2;
 
   return (
     <div>
       {/* Filter toolbar */}
-      <div className="z-20 rounded-xl border border-border bg-surface p-4 shadow-card lg:sticky lg:top-[calc(var(--header-height)_+_1rem)] lg:p-5">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+      <div className="border-b border-border pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex flex-wrap items-center gap-2"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -43,16 +42,16 @@ export function WorkFilterClient() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(category)}
-                  className={`inline-flex h-9 items-center gap-2 rounded-md border px-3.5 text-sm transition-colors duration-150 cursor-pointer ${
+                  className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm transition-all duration-150 ${
                     active
-                      ? "border-ink bg-ink font-medium text-ivory"
-                      : "border-transparent text-ink-secondary hover:border-border hover:bg-canvas hover:text-ink"
+                      ? "border-navy bg-navy font-medium text-ivory shadow-sm"
+                      : "border-border bg-surface/80 text-ink-secondary hover:border-border-strong hover:bg-surface hover:text-ink"
                   }`}
                 >
                   <span>{category}</span>
                   <span
-                    className={`font-sans text-[11px] ${
-                      active ? "text-ivory/65" : "text-ink-muted"
+                    className={`font-sans text-[11px] tabular-nums ${
+                      active ? "text-ivory/70" : "text-ink-muted"
                     }`}
                   >
                     {String(count).padStart(2, "0")}
@@ -61,10 +60,9 @@ export function WorkFilterClient() {
               );
             })}
           </div>
-          <p className="shrink-0 font-sans text-[11px] uppercase tracking-[0.14em] text-ink-muted xl:pl-4">
-            Showing {String(filteredProjects.length).padStart(2, "0")} of{" "}
-            {String(PROJECTS.length).padStart(2, "0")} builds
-          </p>
+          <span className="hidden font-sans text-[11px] uppercase tracking-[0.14em] text-ink-muted sm:inline-block">
+            {String(filteredProjects.length).padStart(2, "0")} Systems
+          </span>
         </div>
       </div>
 
@@ -88,73 +86,93 @@ export function WorkFilterClient() {
       ) : (
         <div
           key={selectedCategory}
-          className="animate-editorial-enter mt-10 grid grid-cols-1 gap-x-10 gap-y-16 md:grid-cols-2"
+          className="animate-editorial-enter mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 lg:gap-8"
         >
           {filteredProjects.map((project, index) => {
-            const stagger = isStaggered && index % 2 === 1;
-
+            const isFeatured =
+              selectedCategory === "All" && index === 0 && !isSingle;
+            const isWide = isSingle || isFeatured;
             return (
               <article
                 key={project.slug}
-                className={`group flex flex-col ${
-                  isSingle
-                    ? "md:col-span-2 md:grid md:grid-cols-12 md:items-center md:gap-12"
+                className={`group relative flex flex-col overflow-hidden rounded-[10px] border border-border bg-surface shadow-[0_10px_32px_-16px_rgba(20,40,59,0.14)] transition-[transform,border-color,box-shadow] duration-300 ease-brand hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_24px_52px_-18px_rgba(20,40,59,0.2)] ${
+                  isWide
+                    ? "md:col-span-2 md:grid md:grid-cols-12 md:items-stretch"
                     : ""
-                } ${stagger ? "md:mt-14" : ""}`}
+                }`}
               >
-                <div className={isSingle ? "md:col-span-7" : ""}>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] origin-left scale-x-0 bg-terracotta transition-transform duration-300 ease-brand group-hover:scale-x-100"
+                />
+
+                {/* Warm-stone stage: clean, airy contrast without heavy dark boxes */}
+                <div
+                  className={`flex items-center justify-center bg-[#ece7dd]/75 p-4 sm:p-5 ${
+                    isWide ? "md:col-span-7 md:p-7" : ""
+                  }`}
+                >
                   <Link
                     href={`/work/${project.slug}`}
                     aria-label={`View case study: ${project.title}`}
-                    className="block"
+                    className="block w-full overflow-hidden rounded-[6px] border border-ink/10 bg-surface shadow-[0_12px_28px_-12px_rgba(20,40,59,0.18)] transition-transform duration-300 ease-brand group-hover:scale-[1.015]"
                   >
                     <ProjectPreview
                       src={project.imageSrc}
                       alt={project.imageAlt}
                       aspectClass="aspect-[2/1]"
                       sizes="(max-width: 768px) 100vw, 640px"
-                      className="rounded-md shadow-[0_18px_40px_-26px_rgba(20,40,59,0.4)] transition-shadow duration-300 group-hover:shadow-[0_26px_52px_-22px_rgba(20,40,59,0.5)]"
+                      className="rounded-none border-0 shadow-none"
                     />
                   </Link>
                 </div>
 
                 <div
                   className={
-                    isSingle
-                      ? "mt-6 md:col-span-5 md:mt-0 md:pb-1"
-                      : "flex flex-1 flex-col pt-5"
+                    isWide
+                      ? "flex flex-col justify-between p-6 md:col-span-5 md:p-8"
+                      : "flex flex-1 flex-col p-6"
                   }
                 >
-                  <div className="flex items-baseline justify-between gap-4 border-t border-ink/15 pt-4">
-                    <span className="font-sans text-[11px] uppercase tracking-[0.1em] text-ink-muted">
-                      {String(index + 1).padStart(2, "0")} &middot;{" "}
-                      {project.category}
-                    </span>
-                    <span className="font-sans text-[11px] text-ink-muted">
-                      {project.classification}
-                    </span>
+                  <div>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
+                        {isFeatured
+                          ? `Featured · 01 · ${project.category}`
+                          : `${String(index + 1).padStart(2, "0")} · ${project.category}`}
+                      </span>
+                      <span className="font-sans text-[11px] text-ink-muted">
+                        {project.classification}
+                      </span>
+                    </div>
+
+                    <h2
+                      className={`mt-3 font-display font-medium leading-[1.14] tracking-[-0.02em] text-ink ${
+                        isWide
+                          ? "text-2xl sm:text-[2rem]"
+                          : "text-xl sm:text-[1.6rem]"
+                      }`}
+                    >
+                      <Link
+                        href={`/work/${project.slug}`}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {project.title}
+                      </Link>
+                    </h2>
+
+                    <p className="mt-3 text-sm leading-[1.7] text-ink-secondary">
+                      {project.shortDescription}
+                    </p>
                   </div>
 
-                  <h2 className="mt-3 font-display text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-ink sm:text-[1.9rem]">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className="transition-colors hover:text-accent"
-                    >
-                      {project.title}
-                    </Link>
-                  </h2>
-
-                  <p className="mt-3 text-sm leading-[1.7] text-ink-secondary">
-                    {project.shortDescription}
-                  </p>
-
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border/70 pt-4">
                     <span className="font-sans text-[11px] text-ink-muted">
                       {project.technologies.slice(0, 3).join(" · ")}
                     </span>
                     <Link
                       href={`/work/${project.slug}`}
-                      className="group/link inline-flex items-center gap-2.5 text-sm font-medium text-ink transition-colors hover:text-accent"
+                      className="group/link inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
                     >
                       <span>View Case Study</span>
                       <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border-strong transition-colors duration-200 group-hover/link:border-terracotta group-hover/link:bg-terracotta group-hover/link:text-white">
