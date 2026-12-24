@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { PROJECTS } from "@/data/projects";
 import { Container } from "@/components/ui/Container";
 import { ArrowRightIcon } from "@/components/ui/Icons";
+import { HeroAmbientBackdrop } from "@/components/sections/HeroAmbientBackdrop";
 import {
   HeroInteractive,
   type HeroProjectItem,
@@ -39,23 +40,7 @@ export function HeroSection() {
   return (
     <section className="relative -mt-[var(--header-height)] bg-ivory pb-8 pt-[calc(var(--header-height)+clamp(1.5rem,3.5vh,2.5rem))] lg:pb-12">
       {/* Clean matte navy canvas ending ~77% down so the product frame crosses into warm cream */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-[14%] top-0 overflow-hidden bg-gradient-to-b from-[#14283b] to-[#0f2030] sm:bottom-[19%] lg:bottom-[23%]"
-      >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(246,244,239,0.075) 1px, transparent 1px), linear-gradient(to bottom, rgba(246,244,239,0.075) 1px, transparent 1px)",
-            backgroundSize: "96px 96px",
-            maskImage:
-              "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
-            WebkitMaskImage:
-              "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
-          }}
-        />
-      </div>
+      <HeroAmbientBackdrop />
 
       <Container className="relative">
         {/* Eyebrow row */}

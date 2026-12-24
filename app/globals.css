@@ -359,6 +359,40 @@
   }
 }
 
+@keyframes hero-glow-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-16px, 14px, 0) scale(0.97);
+  }
+}
+
+@keyframes hero-tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-glow-drift {
+  animation: hero-glow-drift 16s ease-in-out infinite alternate;
+}
+
+.hero-glow-drift-reverse {
+  animation: hero-glow-drift 20s ease-in-out infinite alternate-reverse;
+}
+
+.hero-tab-progress {
+  transform-origin: left;
+  animation: hero-tab-progress 5200ms linear forwards;
+}
+
 @utility section-space {
   padding-block: clamp(4rem, 3rem + 4vw, 7.5rem);
 }

@@ -35,7 +35,9 @@ export function SiteHeader() {
   return (
     <header
       className={`theme-dark fixed inset-x-0 top-0 z-40 h-[var(--header-height)] border-b transition-[background-color,border-color] duration-300 ease-brand ${
-        transparent ? "border-transparent bg-transparent" : "border-navy-line bg-canvas"
+        transparent
+          ? "border-transparent bg-transparent"
+          : "border-navy-line bg-canvas/85 backdrop-blur-md"
       }`}
     >
       <Container className="flex h-full items-center justify-between gap-6">

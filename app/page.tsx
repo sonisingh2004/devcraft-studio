@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/agency";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { SelectedProjectsSection } from "@/components/sections/SelectedProjectsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StudioOverviewSection } from "@/components/sections/StudioOverviewSection";
@@ -17,7 +16,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <CapabilitiesSection />
       <SelectedProjectsSection />
       <ServicesSection />
       <StudioOverviewSection />
