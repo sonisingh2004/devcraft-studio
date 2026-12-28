@@ -1,11 +1,11 @@
 const MARQUEE_ITEMS = [
-  "Custom Web Applications",
-  "Operational Dashboards",
-  "SaaS Platforms",
-  "Core Banking & FinTech",
-  "Compliance & Workflow Portals",
-  "Full Code Ownership",
-  "Weekly Working Demos",
+  "Business Websites",
+  "Online Stores & E-Commerce",
+  "Staff & Payroll Software",
+  "Billing & Admin Dashboards",
+  "Booking & Customer Portals",
+  "Custom Web & Mobile Apps",
+  "100% Ownership",
 ] as const;
 
 export function CapabilityMarquee() {

@@ -6,27 +6,27 @@ import { ArrowRightIcon } from "@/components/ui/Icons";
 const STUDIO_PILLARS = [
   {
     index: "01",
-    title: "Business-first development",
+    title: "Built around your business",
     description:
-      "Every technical choice starts with operational impact—reducing manual effort, clarifying customer journeys, and supporting real workflows rather than chasing trends.",
+      "We focus on what actually helps you—saving your team's time, making it easy for customers to buy or book, and replacing messy spreadsheets.",
   },
   {
     index: "02",
-    title: "Direct access to builders",
+    title: "Talk directly to the builders",
     description:
-      "No account-manager layers. The engineers scoping your platform are the same people designing the schema, building the UI, and shipping weekly working demos.",
+      "No middlemen or confusing handoffs. You speak directly with the people designing and building your website or software, with weekly updates you can test.",
   },
   {
     index: "03",
-    title: "Full code ownership",
+    title: "100% ownership from day one",
     description:
-      "Your repositories, cloud accounts, domains, and design files stay in your name from day one—written cleanly in TypeScript so your team is never locked in.",
+      "Your website, domain, cloud account, and source code stay completely in your name—so you are never locked into any vendor.",
   },
   {
     index: "04",
-    title: "Reliable post-launch support",
+    title: "Support after launch",
     description:
-      "Software does not end at deployment. We stay available for dependency updates, performance tuning, security patches, and iterative feature releases.",
+      "We don't disappear once your site goes live. We stay available for updates, new features, and keeping everything running smoothly.",
   },
 ];
 
@@ -37,17 +37,17 @@ export function StudioOverviewSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-              Why DevCraft Studio
+              Why Work With Us
             </p>
             <h2 className="section-title mt-4 max-w-2xl">
-              An independent studio built for craft and clarity.
+              Simple process. Direct communication. Built to last.
             </h2>
           </div>
           <div className="lg:col-span-5">
             <p className="text-sm leading-[1.7] text-ink-secondary sm:text-base">
-              We partner with founders, operations teams, and growing businesses
-              to turn complex workflows into calm, maintainable web software—no
-              agency bloat, no fake metrics.
+              We partner with business owners and growing teams to turn everyday
+              work into clean, easy-to-use websites and software&mdash;no
+              confusing tech jargon, no hidden surprises.
             </p>
             <Link
               href="/about"

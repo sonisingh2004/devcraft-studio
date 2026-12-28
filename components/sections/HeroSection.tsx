@@ -11,10 +11,10 @@ import {
 } from "@/components/sections/HeroShowcase";
 
 const HERO_PROJECTS_META = [
-  { slug: "core-banking-management-system", label: "Banking" },
-  { slug: "hr-management-system", label: "HRMS" },
-  { slug: "compliance-management-system", label: "Compliance" },
-  { slug: "eduodisha-education-platform", label: "Education" },
+  { slug: "core-banking-management-system", label: "Finance & Loans" },
+  { slug: "hr-management-system", label: "Staff & Payroll" },
+  { slug: "compliance-management-system", label: "Office & Records" },
+  { slug: "eduodisha-education-platform", label: "Education Portal" },
 ] as const;
 
 function enterAt(delayMs: number): CSSProperties {
@@ -52,7 +52,7 @@ export function HeroSection() {
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-6 bg-gold/80" />
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-light">
-              Independent software development studio
+              Websites &middot; Apps &middot; Business Software
             </p>
           </div>
           <div className="flex items-center gap-2.5 font-sans text-xs text-slate-muted">
@@ -68,12 +68,12 @@ export function HeroSection() {
           <h1 className="hero-title text-ivory">
             <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
               <span style={enterAt(100)} className="hero-rise block">
-                Digital ideas.
+                We build custom
               </span>
             </span>
             <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
               <span style={enterAt(210)} className="hero-rise block">
-                Built into <KineticHeadlineWord />
+                business <KineticHeadlineWord />
               </span>
             </span>
           </h1>
@@ -82,8 +82,9 @@ export function HeroSection() {
             style={enterAt(300)}
             className="hero-fade mt-5 max-w-xl text-base leading-[1.65] text-ivory-muted sm:text-lg"
           >
-            We design and build custom websites, web applications, and business
-            platforms that solve real operational problems and scale cleanly.
+            Need a company website, an online store, or custom software to
+            manage your team, billing, and customers? We build it from
+            scratch&mdash;simple to use and tailored to your work.
           </p>
 
           <div
@@ -113,7 +114,7 @@ export function HeroSection() {
             style={enterAt(420)}
             className="hero-fade mt-4 text-xs tracking-[0.01em] text-slate-muted"
           >
-            You own the code &middot; Weekly demos &middot; Reply within 1 business day
+            100% yours (no lock-in) &middot; Weekly progress updates &middot; Reply within 1 business day
           </p>
         </HeroInteractive>
       </Container>

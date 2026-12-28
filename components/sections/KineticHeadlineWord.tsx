@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const WORDS = ["reality.", "products.", "platforms."] as const;
+const WORDS = ["websites.", "web apps.", "software."] as const;
 
 export function KineticHeadlineWord() {
   const [index, setIndex] = useState(0);

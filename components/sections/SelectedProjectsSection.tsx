@@ -20,23 +20,23 @@ export function SelectedProjectsSection() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-                Selected Work
+                Our Work
               </p>
               <h2 className="section-title mt-4">
-                Built software systems &amp; platform architectures.
+                Real websites &amp; software we&apos;ve built.
               </h2>
             </div>
             <div className="lg:col-span-5">
               <p className="text-sm leading-[1.7] text-ink-secondary sm:text-base">
-                Real web applications and operational platforms engineered across
-                workforce management, regulatory compliance, education discovery,
-                and regional travel.
+                Take a look at actual business tools, portals, and websites we
+                created&mdash;from staff attendance and billing to student
+                portals and travel booking.
               </p>
               <Link
                 href="/work"
                 className="group/link mt-5 inline-flex items-center gap-2 border-b border-border-strong pb-1 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
               >
-                <span>View Full Index ({PROJECTS.length})</span>
+                <span>See All Projects ({PROJECTS.length})</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
               </Link>
             </div>

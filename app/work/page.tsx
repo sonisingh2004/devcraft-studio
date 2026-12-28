@@ -35,27 +35,27 @@ export default function WorkPage() {
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
             <p className="flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-light">
               <span aria-hidden="true" className="h-px w-8 bg-gold/80" />
-              Portfolio &amp; Reference Architectures
+              Our Work &amp; Live Demos
             </p>
             <p className="font-sans text-[11px] uppercase tracking-[0.14em] text-slate-muted">
-              Full-stack delivery
+              Websites &amp; Software
             </p>
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
             <div className="lg:col-span-7">
               <h1 className="font-display text-3xl font-medium leading-[1.04] tracking-[-0.035em] text-ivory sm:text-4xl lg:text-[3.25rem]">
-                Software systems designed for{" "}
+                Websites and business software built for{" "}
                 <span className="serif-accent text-[1.12em] leading-[0.9] text-[#d68666]">
-                  operational clarity.
+                  real-world use.
                 </span>
               </h1>
             </div>
             <div className="lg:col-span-5 lg:border-l lg:border-white/12 lg:pl-8">
               <p className="text-sm leading-[1.68] text-ivory-muted sm:text-[15px]">
-                Internal product concepts and reference architectures
-                created by our engineering team to demonstrate domain modeling,
-                workflow design, and full-stack execution across industries.
+                Browse sample builds and custom tools we&apos;ve created for
+                businesses&mdash;from staff attendance and billing dashboards to
+                online portals and travel websites.
               </p>
             </div>
           </div>
