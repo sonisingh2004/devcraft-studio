@@ -65,36 +65,36 @@ export function HeroAmbientBackdrop() {
         className="absolute -left-[220px] -top-[220px] h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(214,134,102,0.22)_0%,rgba(124,179,232,0.18)_38%,transparent_70%)] opacity-0 blur-xl transition-opacity duration-300 will-change-transform"
       />
 
-      {/* Glowy architectural grid: soft blurred halo layer + crisp luminous lines + intersection nodes */}
+      {/* Subtle architectural grid: soft blurred halo layer + faint crisp lines + gentle nodes */}
       <div
-        className="absolute inset-0 blur-[3px]"
+        className="absolute inset-0 blur-[2px]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(124,179,232,0.26) 2px, transparent 2px), linear-gradient(to bottom, rgba(124,179,232,0.26) 2px, transparent 2px)",
+            "linear-gradient(to right, rgba(124,179,232,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(124,179,232,0.06) 1px, transparent 1px)",
           backgroundSize: "96px 96px",
           maskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
+            "radial-gradient(ellipse 85% 75% at 50% 40%, black 25%, transparent 95%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
+            "radial-gradient(ellipse 85% 75% at 50% 40%, black 25%, transparent 95%)",
         }}
       />
       <div
         className="absolute inset-0"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(190,220,250,0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(190,220,250,0.15) 1px, transparent 1px), radial-gradient(circle at 0 0, rgba(214,134,102,0.5) 1.5px, transparent 2.5px)",
+            "linear-gradient(to right, rgba(190,220,250,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(190,220,250,0.04) 1px, transparent 1px), radial-gradient(circle at 0 0, rgba(214,134,102,0.16) 1px, transparent 2px)",
           backgroundSize: "96px 96px",
           maskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
+            "radial-gradient(ellipse 85% 75% at 50% 40%, black 25%, transparent 95%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 85% 75% at 50% 40%, black 30%, transparent 100%)",
+            "radial-gradient(ellipse 85% 75% at 50% 40%, black 25%, transparent 95%)",
         }}
       />
 
-      {/* Traveling light beams aligned to the 96px grid tracks */}
-      <div className="grid-beam-x absolute left-0 top-[96px] h-px w-44 bg-gradient-to-r from-transparent via-[#d68666]/80 to-transparent shadow-[0_0_12px_rgba(214,134,102,0.65)]" />
-      <div className="grid-beam-x-delayed absolute left-0 top-[288px] h-px w-56 bg-gradient-to-r from-transparent via-[#7cb3e8]/70 to-transparent shadow-[0_0_12px_rgba(124,179,232,0.55)]" />
-      <div className="grid-beam-y absolute left-[384px] top-0 h-40 w-px bg-gradient-to-b from-transparent via-[#d68666]/70 to-transparent shadow-[0_0_12px_rgba(214,134,102,0.55)]" />
+      {/* Subtle traveling light beams aligned to the 96px grid tracks */}
+      <div className="grid-beam-x absolute left-0 top-[96px] h-px w-40 bg-gradient-to-r from-transparent via-[#d68666]/40 to-transparent shadow-[0_0_8px_rgba(214,134,102,0.28)]" />
+      <div className="grid-beam-x-delayed absolute left-0 top-[288px] h-px w-52 bg-gradient-to-r from-transparent via-[#7cb3e8]/35 to-transparent shadow-[0_0_8px_rgba(124,179,232,0.25)]" />
+      <div className="grid-beam-y absolute left-[384px] top-0 h-36 w-px bg-gradient-to-b from-transparent via-[#d68666]/35 to-transparent shadow-[0_0_8px_rgba(214,134,102,0.25)]" />
     </div>
   );
 }
