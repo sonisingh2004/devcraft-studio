@@ -53,9 +53,9 @@ export function HeroSection() {
         {/* Eyebrow row */}
         <div
           style={enterAt(0)}
-          className="hero-fade flex flex-wrap items-center justify-between gap-x-6 gap-y-2"
+          className="hero-fade flex flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:justify-between"
         >
-          <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-3 sm:flex">
             <span aria-hidden="true" className="h-px w-6 bg-gold/80" />
             <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-light">
               Websites &middot; Apps &middot; Business Software
@@ -63,84 +63,86 @@ export function HeroSection() {
           </div>
           <div className="flex items-center gap-2.5 font-sans text-xs text-slate-muted">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d68666] opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#d68666]" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span>Available for new projects &middot; India &amp; Remote</span>
+            <span>Available for new projects</span>
           </div>
         </div>
 
         <HeroInteractive projects={heroProjects}>
-          <h1 className="hero-title text-ivory">
-            <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-              <span style={enterAt(100)} className="hero-rise block">
-                We build custom
+          <div className="mx-auto mt-4 max-w-3xl text-center sm:mt-6 lg:mt-8">
+            <h1 className="hero-title text-ivory">
+              <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
+                <span style={enterAt(100)} className="hero-rise block">
+                  We build custom
+                </span>
               </span>
-            </span>
-            <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-              <span style={enterAt(210)} className="hero-rise block">
-                business <KineticHeadlineWord />
+              <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
+                <span style={enterAt(210)} className="hero-rise block">
+                  business <KineticHeadlineWord />
+                </span>
               </span>
-            </span>
-          </h1>
+            </h1>
 
-          <p
-            style={enterAt(300)}
-            className="hero-fade mt-4 max-w-lg text-base leading-[1.6] text-ivory-muted sm:text-[17px]"
-          >
-            From company websites to full business software&mdash;simple to use,
-            built for you.
-          </p>
+            <p
+              style={enterAt(300)}
+              className="hero-fade mx-auto mt-4 max-w-xl text-base leading-[1.6] text-ivory-muted sm:text-[17px]"
+            >
+              From company websites to full business software&mdash;simple to
+              use, built for you.
+            </p>
 
-          <div
-            style={enterAt(340)}
-            className="hero-fade mt-5 flex flex-wrap gap-2"
-          >
-            {[
-              { Icon: BrowserIcon, label: "Websites" },
-              { Icon: CartIcon, label: "Online Stores" },
-              { Icon: DashboardIcon, label: "Billing & HR Tools" },
-              { Icon: SlidersIcon, label: "Custom Apps" },
-            ].map(({ Icon, label }) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-3.5 py-1.5 font-sans text-xs font-medium text-ivory-muted backdrop-blur-sm"
+            <div
+              style={enterAt(340)}
+              className="hero-fade mx-auto mt-5 grid max-w-[300px] grid-cols-2 gap-x-4 gap-y-2.5 sm:max-w-none sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-5"
+            >
+              {[
+                { Icon: BrowserIcon, label: "Websites" },
+                { Icon: CartIcon, label: "Online Stores" },
+                { Icon: DashboardIcon, label: "Billing & HR Tools" },
+                { Icon: SlidersIcon, label: "Custom Apps" },
+              ].map(({ Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-ivory-muted"
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-[#d68666]" />
+                  <span>{label}</span>
+                </span>
+              ))}
+            </div>
+
+            <div
+              style={enterAt(370)}
+              className="hero-fade mt-6 flex flex-col items-center justify-center gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap"
+            >
+              <Link
+                href="/contact"
+                className="group inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-[8px] bg-[#A65536] px-6 text-[15px] font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:w-auto"
               >
-                <Icon className="h-3.5 w-3.5 text-[#d68666]" />
-                <span>{label}</span>
-              </span>
-            ))}
-          </div>
+                <span>Start a Project</span>
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
+              </Link>
 
-          <div
-            style={enterAt(370)}
-            className="hero-fade mt-6 flex flex-wrap items-center gap-x-6 gap-y-3"
-          >
-            <Link
-              href="/contact"
-              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-[8px] bg-[#A65536] px-6 text-[15px] font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+              <Link
+                href="/work"
+                className="group/link inline-flex items-center gap-2 text-[15px] font-medium text-ivory-muted transition-colors duration-150 hover:text-ivory"
+              >
+                <span className="border-b border-white/25 pb-0.5 transition-colors duration-150 group-hover/link:border-ivory">
+                  Explore Our Work
+                </span>
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
+              </Link>
+            </div>
+
+            <p
+              style={enterAt(420)}
+              className="hero-fade mt-4 text-[11px] tracking-[0.01em] text-slate-muted sm:text-xs"
             >
-              <span>Start a Project</span>
-              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
-            </Link>
-
-            <Link
-              href="/work"
-              className="group/link inline-flex items-center gap-2 text-[15px] font-medium text-ivory-muted transition-colors duration-150 hover:text-ivory"
-            >
-              <span className="border-b border-white/25 pb-0.5 transition-colors duration-150 group-hover/link:border-ivory">
-                Explore Our Work
-              </span>
-              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
-            </Link>
+              Built from scratch &middot; Mobile &amp; desktop &middot; Post-launch support
+            </p>
           </div>
-
-          <p
-            style={enterAt(420)}
-            className="hero-fade mt-4 text-xs tracking-[0.01em] text-slate-muted"
-          >
-            100% yours (no lock-in) &middot; Weekly progress updates &middot; Reply within 1 business day
-          </p>
         </HeroInteractive>
       </Container>
     </section>

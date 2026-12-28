@@ -6,7 +6,6 @@ import { SelectedProjectsSection } from "@/components/sections/SelectedProjectsS
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { StudioOverviewSection } from "@/components/sections/StudioOverviewSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
-import { ScrollProgressBar } from "@/components/ui/ScrollProgressBar";
 
 export const metadata: Metadata = {
   title: `${SITE_CONFIG.name} — Custom Software & Web Application Agency`,
@@ -17,7 +16,6 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <ScrollProgressBar />
       <HeroSection />
       <CapabilityMarquee />
       <SelectedProjectsSection />

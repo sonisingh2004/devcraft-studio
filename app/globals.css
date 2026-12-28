@@ -302,8 +302,8 @@
    Capped by viewport height so the showcase stays visible on short laptops. */
 @utility hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, min(1.5rem + 5.4vw, 10.5vh), 5.75rem);
-  line-height: 1;
+  font-size: clamp(2.25rem, min(1.35rem + 5.4vw, 10.5vh), 5.75rem);
+  line-height: 1.02;
   letter-spacing: -0.035em;
   font-weight: 500;
   color: var(--ink-primary);

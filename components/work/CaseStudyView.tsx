@@ -73,10 +73,10 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                 {project.tagline}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div className="mt-7 flex flex-col items-center gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/contact"
-                  className="group inline-flex h-11 items-center justify-center gap-2.5 rounded-[8px] bg-[#A65536] px-5 text-sm font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                  className="group inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-[8px] bg-[#A65536] px-5 text-sm font-medium text-white shadow-[0_10px_28px_-10px_rgba(166,85,54,0.65)] transition-[background-color,transform,box-shadow] duration-200 ease-brand hover:-translate-y-px hover:bg-[#93482C] hover:shadow-[0_14px_32px_-10px_rgba(166,85,54,0.75)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta sm:w-auto"
                 >
                   <span>Discuss a Similar Build</span>
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef } from "react";
+import { createPortal } from "react-dom";
 import { PRIMARY_NAV_LINKS, SITE_CONFIG } from "@/data/agency";
-import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon, CloseIcon, MenuIcon } from "@/components/ui/Icons";
 
 interface MobileNavProps {
@@ -92,65 +92,71 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         {open ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
       </button>
 
-      {open ? (
-        <div
-          id={drawerId}
-          ref={drawerRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site navigation"
-          className="fixed inset-x-0 bottom-0 top-[var(--header-height)] z-50 flex flex-col overflow-y-auto bg-canvas px-6 pb-8 pt-4"
-        >
-          <nav aria-label="Mobile Navigation">
-            <ul className="border-t border-border">
-              {PRIMARY_NAV_LINKS.map((item) => {
-                const active = isActive(item.href);
-                return (
-                  <li key={item.href} className="border-b border-border">
-                    <Link
-                      href={item.href}
-                      onClick={() => onOpenChange(false)}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex items-center justify-between py-5 font-display text-2xl font-medium tracking-[-0.02em] transition-colors duration-150 ${
-                        active ? "text-accent" : "text-ink hover:text-accent"
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      {active ? (
-                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      ) : (
-                        <ArrowRightIcon className="h-4 w-4 text-ink-muted" />
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
-          <div className="mt-auto pt-10">
-            <ButtonLink
-              href="/contact"
-              variant="primary"
-              size="lg"
-              className="w-full"
-              onClick={() => onOpenChange(false)}
+      {open && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              id={drawerId}
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation"
+              className="theme-dark fixed inset-x-0 bottom-0 top-[var(--header-height)] z-50 flex flex-col overflow-y-auto bg-[#0f2030] px-6 pb-8 pt-4"
             >
-              Start a Project
-              <ArrowRightIcon className="h-4 w-4" />
-            </ButtonLink>
-            <p className="mt-5 text-sm text-ink-muted">
-              Direct inquiries:{" "}
-              <a
-                href={`mailto:${SITE_CONFIG.email}`}
-                className="font-medium text-ink underline underline-offset-4 hover:text-accent"
-              >
-                {SITE_CONFIG.email}
-              </a>
-            </p>
-          </div>
-        </div>
-      ) : null}
+              <nav aria-label="Mobile Navigation">
+                <ul className="border-t border-white/12">
+                  {PRIMARY_NAV_LINKS.map((item) => {
+                    const active = isActive(item.href);
+                    return (
+                      <li key={item.href} className="border-b border-white/12">
+                        <Link
+                          href={item.href}
+                          onClick={() => onOpenChange(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={`flex items-center justify-between py-5 font-display text-2xl font-medium tracking-[-0.02em] transition-colors duration-150 ${
+                            active
+                              ? "text-[#d68666]"
+                              : "text-ivory hover:text-[#d68666]"
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          {active ? (
+                            <span
+                              aria-hidden="true"
+                              className="h-2 w-2 rounded-full bg-[#d68666]"
+                            />
+                          ) : (
+                            <ArrowRightIcon className="h-4 w-4 text-slate-muted" />
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+
+              <div className="mt-auto pt-10">
+                <Link
+                  href="/contact"
+                  onClick={() => onOpenChange(false)}
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-[#A65536] px-6 text-[15px] font-medium text-white transition-colors duration-150 hover:bg-[#93482C]"
+                >
+                  <span>Start a Project</span>
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+                <p className="mt-5 text-sm text-slate-muted">
+                  Direct inquiries:{" "}
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="font-medium text-ivory underline underline-offset-4 hover:text-[#d68666]"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                </p>
+              </div>
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }

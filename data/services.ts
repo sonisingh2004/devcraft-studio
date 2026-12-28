@@ -4,109 +4,109 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "custom-websites",
     index: "01",
-    title: "Custom Website Development",
+    title: "Company & Business Websites",
     shortSummary:
-      "Fast, editorial-grade company websites designed around your positioning, conversion flow, and search visibility.",
+      "Fast, modern websites that clearly show what your business does and turn visitors into calls or inquiries.",
     deliverables: [
-      "Information architecture, wireframes, and bespoke UI design",
-      "Responsive Next.js frontend with clean semantic HTML and structured SEO",
-      "CMS or structured content setup so your team can publish updates easily",
-      "Core Web Vitals optimization and analytics integration",
+      "Custom page design tailored to your brand",
+      "Works smoothly on mobile phones, tablets, and desktops",
+      "Easy way to update text, photos, and offers yourself",
+      "Google-friendly setup so customers can find you easily",
     ],
     problemsSolved:
-      "Eliminates generic template websites that fail to explain what your business does, load slowly on mobile, or underperform when prospects evaluate your credibility.",
+      "Replaces slow, outdated websites that confuse visitors or don't bring in real customer calls.",
     whenYouNeedIt:
-      "When your current site looks outdated, misrepresents your actual quality of work, or fails to turn inbound visitors into qualified inquiries.",
-    typicalStack: ["Next.js", "TypeScript", "Tailwind CSS", "Headless CMS"],
+      "When you are starting out, rebranding, or your current website looks old and isn't bringing inquiries.",
+    typicalStack: [],
   },
   {
     id: "full-stack-web-apps",
     index: "02",
-    title: "Full Stack Web Applications",
+    title: "Custom Business Software",
     shortSummary:
-      "End-to-end web software with authentication, relational databases, APIs, and multi-role workflows built to scale.",
+      "Private web software built around your exact daily workflow—customer records, bookings, approvals, and billing.",
     deliverables: [
-      "Relational database modeling, API design, and role-based access control",
-      "Clean, responsive application interfaces with predictable state management",
-      "Third-party integrations (payments, email, webhooks, ERP/CRM APIs)",
-      "Automated validation, error logging, and staging environments",
+      "Secure login with separate access for admin, staff, and clients",
+      "Clean, easy-to-learn screens anyone on your team can use",
+      "Connects with payments, WhatsApp, email, and SMS alerts",
+      "Automated backups and reliable daily performance",
     ],
     problemsSolved:
-      "Replaces disconnected spreadsheets, manual copy-pasting, and brittle off-the-shelf workarounds that break as transaction volume or team size grows.",
+      "Replaces messy spreadsheets, paper registers, and endless WhatsApp messages with one organized system.",
     whenYouNeedIt:
-      "When your core business workflow requires custom rules, approvals, customer portals, or data structures that standard SaaS tools cannot accommodate.",
-    typicalStack: ["Next.js App Router", "TypeScript", "PostgreSQL", "REST / GraphQL"],
+      "When ready-made tools don't fit how your business actually works and your team wastes hours on manual work.",
+    typicalStack: [],
   },
   {
     id: "saas-product-development",
     index: "03",
-    title: "SaaS Product Development",
+    title: "Online Products & Portals",
     shortSummary:
-      "From initial MVP architecture to multi-tenant subscription platforms ready for onboarding paying customers.",
+      "Turn your business idea into a subscription product or customer portal where users can sign up, pay, and manage their accounts.",
     deliverables: [
-      "Multi-tenant data isolation, organization workspaces, and team invitations",
-      "Subscription billing, tiered entitlements, and usage tracking",
-      "Onboarding flows, transactional notifications, and user settings",
-      "Modular codebase structured for rapid post-launch iteration",
+      "Customer sign-up, team accounts, and member dashboards",
+      "Monthly or yearly online payments and automatic invoices",
+      "Welcome emails, alerts, and account settings",
+      "Built cleanly so you can keep adding new features",
     ],
     problemsSolved:
-      "Helps founders avoid over-engineered rewrites or fragile prototypes that collapse once early adopters invite their teams and demand reliability.",
+      "Helps you launch a real, working online product without wasting months or rebuilding from scratch later.",
     whenYouNeedIt:
-      "When launching a B2B or B2C software product—or productizing an internal methodology into a recurring-revenue platform.",
-    typicalStack: ["Next.js", "PostgreSQL", "Stripe Billing", "TypeScript"],
+      "When launching a new digital product, client portal, or membership platform.",
+    typicalStack: [],
   },
   {
     id: "ecommerce-solutions",
     index: "04",
-    title: "E-commerce Solutions",
+    title: "Online Stores & Ordering",
     shortSummary:
-      "Custom B2C storefronts, B2B ordering portals, and multi-vendor marketplaces engineered for clarity and operational control.",
+      "Custom online stores and B2B ordering portals where customers can browse products, check prices, and pay online.",
     deliverables: [
-      "Catalog architecture, variant filtering, and fast product search",
-      "Cart, checkout, tax/shipping logic, and payment gateway integration",
-      "B2B quote requests (RFQ), tier pricing, and vendor order routing",
-      "Inventory synchronization and fulfillment status tracking",
+      "Clean product catalog with categories, filters, and search",
+      "Smooth cart, checkout, shipping, and online payment setup",
+      "Wholesale / bulk quote requests and custom price tiers",
+      "Order tracking and stock updates in one place",
     ],
     problemsSolved:
-      "Solves rigid platform fees, clunky checkout experiences, and complex B2B ordering rules that standard storefront themes struggle to handle.",
+      "Fixes clunky checkout flows, high platform commissions, and rigid store themes that limit how you sell.",
     whenYouNeedIt:
-      "When off-the-shelf store builders limit your pricing tiers, catalog structure, vendor workflows, or brand presentation.",
-    typicalStack: ["Next.js", "Stripe / Payment APIs", "PostgreSQL", "Search Indexing"],
+      "When you want your own online store or wholesale ordering portal without monthly platform limits.",
+    typicalStack: [],
   },
   {
     id: "admin-dashboards",
     index: "05",
     title: "Admin Panels & Dashboards",
     shortSummary:
-      "Operational command centers that bring customer records, approvals, reporting, and financial workflows into one interface.",
+      "One clear control panel to track orders, staff attendance, payments, and daily reports at a glance.",
     deliverables: [
-      "High-density data tables with filtering, sorting, and CSV/PDF export",
-      "Approval queues, audit trails, and granular staff permissions",
-      "Operational KPI views and reconciliation summaries",
-      "Keyboard-friendly workflows built for daily internal staff use",
+      "Easy-to-read tables with search, filters, and Excel/PDF export",
+      "Approval queues and activity history for your team",
+      "Daily sales, expense, and pending payment summaries",
+      "Fast screens designed for everyday office use",
     ],
     problemsSolved:
-      "Removes blind spots across operations teams who otherwise jump between five tabs, email threads, and manual reports just to process daily requests.",
+      "Stops your team from jumping between five different files and tabs just to check daily numbers.",
     whenYouNeedIt:
-      "When internal staff spend hours reconciling orders, verifying accounts, managing payroll, or tracking fulfillment manually.",
-    typicalStack: ["React", "TypeScript", "PostgreSQL", "Role-Based Auth"],
+      "When you spend hours checking orders, verifying accounts, managing payroll, or making daily reports.",
+    typicalStack: [],
   },
   {
     id: "maintenance-modernization",
     index: "06",
-    title: "Website Maintenance & Modernization",
+    title: "Website Redesign & Support",
     shortSummary:
-      "Structured redesigns, legacy codebase upgrades, performance tuning, and dependable ongoing technical stewardship.",
+      "Refresh your existing website, make it mobile-friendly and fast, and keep everything running smoothly after launch.",
     deliverables: [
-      "UI/UX modernization and mobile responsiveness overhaul",
-      "Framework, dependency, and security upgrades without downtime",
-      "Core Web Vitals, accessibility, and SEO technical remediation",
-      "Monthly retainer options for continuous improvements and monitoring",
+      "Fresh, modern design and full mobile-screen fix",
+      "Speed improvements so pages open quickly on slow networks",
+      "Fixing broken pages, forms, and security updates",
+      "Ongoing monthly support for new pages and changes",
     ],
     problemsSolved:
-      "Rescues aging websites and web apps that have become slow, insecure, hard to edit, or visually dated compared to your market peers.",
+      "Fixes slow, broken, or outdated websites that hurt your business impression on mobile phones.",
     whenYouNeedIt:
-      "When you already have a live digital product or website that needs careful modernization and a dependable engineering partner to maintain it.",
-    typicalStack: ["Next.js", "TypeScript", "Performance Audits", "CI/CD"],
+      "When you already have a website or tool that needs a cleaner look, faster speed, and reliable support.",
+    typicalStack: [],
   },
 ];

@@ -180,7 +180,7 @@ export function ContactForm() {
   }
 
   const inputBase =
-    "mt-2 block w-full rounded-md border bg-surface px-3.5 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition-[border-color,box-shadow] duration-150 focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/15";
+    "mt-2 block w-full rounded-[8px] border bg-canvas/35 px-3.5 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition-[border-color,background-color,box-shadow] duration-150 focus:border-terracotta focus:bg-surface focus:outline-none focus:ring-2 focus:ring-terracotta/15";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -368,27 +368,39 @@ export function ContactForm() {
           >
             Project Type <span className="text-accent">*</span>
           </label>
-          <select
-            id={fieldId("projectType")}
-            name="projectType"
-            required
-            value={values.projectType}
-            onChange={(e) => updateField("projectType", e.target.value)}
-            aria-invalid={Boolean(errors.projectType)}
-            aria-describedby={
-              errors.projectType ? errorId("projectType") : undefined
-            }
-            className={`${inputBase} ${
-              errors.projectType ? "border-[#9F2D2D]" : "border-border-strong"
-            }`}
-          >
-            <option value="">Select project type</option>
-            {PROJECT_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id={fieldId("projectType")}
+              name="projectType"
+              required
+              value={values.projectType}
+              onChange={(e) => updateField("projectType", e.target.value)}
+              aria-invalid={Boolean(errors.projectType)}
+              aria-describedby={
+                errors.projectType ? errorId("projectType") : undefined
+              }
+              className={`${inputBase} appearance-none pr-10 ${
+                errors.projectType ? "border-[#9F2D2D]" : "border-border-strong"
+              }`}
+            >
+              <option value="">Select project type</option>
+              {PROJECT_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+            >
+              <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
           {errors.projectType ? (
             <p
               id={errorId("projectType")}
@@ -406,29 +418,41 @@ export function ContactForm() {
           >
             Estimated Budget <span className="text-accent">*</span>
           </label>
-          <select
-            id={fieldId("estimatedBudget")}
-            name="estimatedBudget"
-            required
-            value={values.estimatedBudget}
-            onChange={(e) => updateField("estimatedBudget", e.target.value)}
-            aria-invalid={Boolean(errors.estimatedBudget)}
-            aria-describedby={
-              errors.estimatedBudget ? errorId("estimatedBudget") : undefined
-            }
-            className={`${inputBase} ${
-              errors.estimatedBudget
-                ? "border-[#9F2D2D]"
-                : "border-border-strong"
-            }`}
-          >
-            <option value="">Select budget range</option>
-            {BUDGET_RANGES.map((range) => (
-              <option key={range} value={range}>
-                {range}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id={fieldId("estimatedBudget")}
+              name="estimatedBudget"
+              required
+              value={values.estimatedBudget}
+              onChange={(e) => updateField("estimatedBudget", e.target.value)}
+              aria-invalid={Boolean(errors.estimatedBudget)}
+              aria-describedby={
+                errors.estimatedBudget ? errorId("estimatedBudget") : undefined
+              }
+              className={`${inputBase} appearance-none pr-10 ${
+                errors.estimatedBudget
+                  ? "border-[#9F2D2D]"
+                  : "border-border-strong"
+              }`}
+            >
+              <option value="">Select budget range</option>
+              {BUDGET_RANGES.map((range) => (
+                <option key={range} value={range}>
+                  {range}
+                </option>
+              ))}
+            </select>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+            >
+              <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
           {errors.estimatedBudget ? (
             <p
               id={errorId("estimatedBudget")}
@@ -447,29 +471,41 @@ export function ContactForm() {
         >
           Expected Timeline <span className="text-accent">*</span>
         </label>
-        <select
-          id={fieldId("expectedTimeline")}
-          name="expectedTimeline"
-          required
-          value={values.expectedTimeline}
-          onChange={(e) => updateField("expectedTimeline", e.target.value)}
-          aria-invalid={Boolean(errors.expectedTimeline)}
-          aria-describedby={
-            errors.expectedTimeline ? errorId("expectedTimeline") : undefined
-          }
-          className={`${inputBase} ${
-            errors.expectedTimeline
-              ? "border-[#9F2D2D]"
-              : "border-border-strong"
-          }`}
-        >
-          <option value="">Select expected timeline</option>
-          {TIMELINE_OPTIONS.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            id={fieldId("expectedTimeline")}
+            name="expectedTimeline"
+            required
+            value={values.expectedTimeline}
+            onChange={(e) => updateField("expectedTimeline", e.target.value)}
+            aria-invalid={Boolean(errors.expectedTimeline)}
+            aria-describedby={
+              errors.expectedTimeline ? errorId("expectedTimeline") : undefined
+            }
+            className={`${inputBase} appearance-none pr-10 ${
+              errors.expectedTimeline
+                ? "border-[#9F2D2D]"
+                : "border-border-strong"
+            }`}
+          >
+            <option value="">Select expected timeline</option>
+            {TIMELINE_OPTIONS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.75"
+            className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+          >
+            <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
         {errors.expectedTimeline ? (
           <p
             id={errorId("expectedTimeline")}

@@ -4,7 +4,9 @@ import { NAV_LINKS, SITE_CONFIG } from "@/data/agency";
 import { SERVICES } from "@/data/services";
 import { Container } from "@/components/ui/Container";
 import {
-  ArrowUpRightIcon,
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
   MailIcon,
   WhatsAppIcon,
 } from "@/components/ui/Icons";
@@ -44,15 +46,35 @@ export function SiteFooter() {
                 <WhatsAppIcon className="h-4 w-4 text-ink-muted" />
                 <span>WhatsApp: {SITE_CONFIG.whatsappNumber}</span>
               </a>
-              <a
-                href={SITE_CONFIG.linkedinHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors hover:text-accent"
-              >
-                <span>LinkedIn</span>
-                <ArrowUpRightIcon className="h-3.5 w-3.5 text-ink-muted" />
-              </a>
+              <div className="mt-1 flex flex-wrap items-center gap-4">
+                <a
+                  href={SITE_CONFIG.linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors hover:text-accent"
+                >
+                  <LinkedInIcon className="h-3.5 w-3.5 text-ink-muted" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors hover:text-accent"
+                >
+                  <InstagramIcon className="h-3.5 w-3.5 text-ink-muted" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.facebookHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-ink-secondary transition-colors hover:text-accent"
+                >
+                  <FacebookIcon className="h-3.5 w-3.5 text-ink-muted" />
+                  <span>Facebook</span>
+                </a>
+              </div>
             </div>
           </div>
 

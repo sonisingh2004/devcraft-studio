@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
+import { HeroMockup } from "@/components/sections/HeroMockups";
 
 export interface HeroProjectItem {
   slug: string;
@@ -75,92 +75,14 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
 
   return (
     <>
-      {/* Balanced top row: left headline/copy/CTA + right interactive project switcher */}
-      <div className="mt-5 grid grid-cols-1 gap-8 lg:mt-6 lg:grid-cols-12 lg:items-stretch lg:gap-10">
-        <div className="lg:col-span-7">{children}</div>
+      {/* Centered editorial headline + copy + visual chips + CTA */}
+      {children}
 
-        <aside
-          className="hero-fade flex flex-col justify-between gap-6 lg:col-span-5"
-          style={{ "--enter-delay": "360ms" } as React.CSSProperties}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocus={() => setIsPaused(true)}
-          onBlur={() => setIsPaused(false)}
-        >
-          <div className="hidden border-t border-white/12 pt-4 lg:block">
-            <div className="flex items-center justify-between gap-4">
-              <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-gold-light">
-                What We Build
-              </p>
-              <span className="font-sans text-[11px] tabular-nums text-slate-muted">
-                0{projects.length} examples &middot; Click to preview
-              </span>
-            </div>
-          </div>
-
-          <div
-            className="overflow-hidden rounded-[8px] border border-white/12 bg-[#0c1b29]/75 px-4 shadow-[0_20px_48px_-18px_rgba(6,14,22,0.75)] backdrop-blur-md"
-            role="tablist"
-            aria-label="Featured projects preview"
-          >
-            {projects.map((project, idx) => {
-              const isActive = project.slug === active.slug;
-              const isLast = idx === projects.length - 1;
-              return (
-                <button
-                  key={project.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveSlug(project.slug)}
-                  className={`group relative flex w-full cursor-pointer items-baseline justify-between gap-4 py-3.5 text-left transition-colors duration-200 ${
-                    isLast ? "" : "border-b"
-                  } ${
-                    isActive
-                      ? "border-white/15 text-ivory"
-                      : "border-white/10 text-ivory-muted hover:border-white/25 hover:text-ivory"
-                  }`}
-                >
-                  {isActive && (
-                    <span
-                      key={active.slug}
-                      aria-hidden="true"
-                      style={{ animationPlayState: isPaused ? "paused" : "running" }}
-                      className="hero-tab-progress pointer-events-none absolute -inset-x-4 bottom-0 h-[2px] bg-[#d68666]"
-                    />
-                  )}
-                  <div className="flex min-w-0 items-baseline gap-4">
-                    <span
-                      className={`font-sans text-[11px] tabular-nums transition-colors ${
-                        isActive ? "text-[#d68666]" : "text-slate-muted"
-                      }`}
-                    >
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="truncate font-display text-[17px] font-medium tracking-[-0.015em]">
-                      {project.shortTitle}
-                    </span>
-                  </div>
-
-                  <span
-                    className={`shrink-0 font-sans text-[11px] transition-colors ${
-                      isActive ? "text-ivory-muted" : "text-slate-muted/80"
-                    }`}
-                  >
-                    {project.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-      </div>
-
-      {/* Product showcase frame crossing the navy-to-cream seam */}
+      {/* 1-line horizontal project stepper + product showcase frame */}
       <div
         ref={frameRef}
-        style={{ "--enter-delay": "460ms" } as React.CSSProperties}
-        className="hero-fade relative mt-7 will-change-transform lg:mt-9"
+        style={{ "--enter-delay": "420ms" } as React.CSSProperties}
+        className="hero-fade relative mt-6 will-change-transform sm:mt-8 lg:mt-10"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => {
           setIsPaused(false);
@@ -171,9 +93,55 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top) / rect.height - 0.5;
-          setTilt({ rx: -y * 3.5, ry: x * 3.5 });
+          setTilt({ rx: -y * 3, ry: x * 3 });
         }}
       >
+        {/* 1-line horizontal stepper on desktop, clean 2-col underline tabs on mobile (all 4 visible) */}
+        <div
+          role="tablist"
+          aria-label="Featured projects preview"
+          onFocus={() => setIsPaused(true)}
+          onBlur={() => setIsPaused(false)}
+          className="mb-4 grid grid-cols-2 gap-x-4 gap-y-2 border-b border-white/12 sm:grid-cols-4 sm:gap-x-6"
+        >
+          {projects.map((project, idx) => {
+            const isActive = project.slug === active.slug;
+            return (
+              <button
+                key={project.slug}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveSlug(project.slug)}
+                className={`group relative flex cursor-pointer items-center justify-start gap-2 border-b pb-2.5 text-left transition-colors duration-200 sm:pb-3 ${
+                  isActive
+                    ? "border-white/15 text-ivory"
+                    : "border-transparent text-slate-muted hover:border-white/25 hover:text-ivory-muted"
+                }`}
+              >
+                {isActive && (
+                  <span
+                    key={active.slug}
+                    aria-hidden="true"
+                    style={{ animationPlayState: isPaused ? "paused" : "running" }}
+                    className="hero-tab-progress pointer-events-none absolute inset-x-0 -bottom-px h-[2px] bg-[#d68666]"
+                  />
+                )}
+                <span
+                  className={`font-sans text-[11px] tabular-nums transition-colors ${
+                    isActive ? "text-[#d68666]" : "text-slate-muted/70"
+                  }`}
+                >
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span className="truncate font-sans text-[13px] font-medium">
+                  {project.label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
           <p className="text-ivory-muted">
             <span className="font-medium text-ivory">{active.title}</span>
@@ -222,24 +190,21 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
             </span>
           </div>
 
-          <div className="relative aspect-[19/10] w-full overflow-hidden bg-navy-deep">
+          <div className="relative w-full overflow-hidden bg-white sm:aspect-[19/10]">
             {projects.map((project) => {
               const isActive = project.slug === active.slug;
               return (
-                <Image
+                <div
                   key={project.slug}
-                  src={project.src}
-                  alt={project.alt}
-                  fill
-                  priority={project.slug === projects[0].slug}
-                  unoptimized
-                  sizes="(max-width: 1280px) 100vw, 1200px"
-                  className={`object-cover object-top transition-[opacity,transform] duration-500 ease-brand ${
+                  aria-hidden={!isActive}
+                  className={`transition-[opacity,transform] duration-500 ease-brand ${
                     isActive
-                      ? "showcase-ken-burns opacity-100"
-                      : "pointer-events-none translate-y-1.5 scale-[1.015] opacity-0"
+                      ? "relative opacity-100 sm:absolute sm:inset-0"
+                      : "pointer-events-none absolute inset-0 translate-y-1.5 scale-[1.01] opacity-0"
                   }`}
-                />
+                >
+                  <HeroMockup slug={project.slug} />
+                </div>
               );
             })}
           </div>

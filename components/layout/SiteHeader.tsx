@@ -23,7 +23,12 @@ export function SiteHeader() {
   }, []);
 
   const hasDarkHero =
-    pathname === "/" || pathname === "/work" || pathname.startsWith("/work/");
+    pathname === "/" ||
+    pathname === "/work" ||
+    pathname.startsWith("/work/") ||
+    pathname === "/services" ||
+    pathname === "/about" ||
+    pathname === "/contact";
   const transparent = hasDarkHero && !scrolled;
 
   const isActive = (href: string) => {

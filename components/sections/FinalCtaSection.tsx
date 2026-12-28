@@ -42,13 +42,13 @@ export function FinalCtaSection() {
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
-              <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+            <div className="flex w-full flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center lg:justify-end">
                 <ButtonLink
                   href="/contact"
                   variant="primary"
                   size="lg"
-                  className="group"
+                  className="group w-full justify-center sm:w-auto"
                 >
                   Start a Project
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
@@ -57,7 +57,7 @@ export function FinalCtaSection() {
                   href={SITE_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/wa inline-flex h-12 items-center gap-2 rounded-md border border-navy-stroke bg-navy-raised/60 px-5 text-sm font-medium text-ink transition-colors duration-150 hover:border-[#d68666]/70 hover:bg-navy-raised"
+                  className="group/wa inline-flex h-12 w-full items-center justify-center gap-2 rounded-md border border-navy-stroke bg-navy-raised/60 px-5 text-sm font-medium text-ink transition-colors duration-150 hover:border-[#d68666]/70 hover:bg-navy-raised sm:w-auto"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-ivory-muted transition-colors duration-150 group-hover/wa:text-[#d68666]" />
                   <span>Message on WhatsApp</span>

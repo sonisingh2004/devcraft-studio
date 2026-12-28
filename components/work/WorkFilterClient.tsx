@@ -26,7 +26,7 @@ export function WorkFilterClient() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap items-center gap-2"
+            className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
           >
             {PROJECT_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -42,7 +42,7 @@ export function WorkFilterClient() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedCategory(category)}
-                  className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm transition-all duration-150 ${
+                  className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm transition-all duration-150 ${
                     active
                       ? "border-navy bg-navy font-medium text-ivory shadow-sm"
                       : "border-border bg-surface/80 text-ink-secondary hover:border-border-strong hover:bg-surface hover:text-ink"

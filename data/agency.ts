@@ -17,6 +17,8 @@ export const SITE_CONFIG = {
   whatsappHref:
     "https://wa.me/919142328629?text=Hi%20DevCraft%20Studio%2C%20I%27d%20like%20to%20discuss%20a%20project.",
   linkedinHref: "https://www.linkedin.com",
+  instagramHref: "https://www.instagram.com/devcraftstudio.official/",
+  facebookHref: "https://www.facebook.com/profile.php?id=61598001776342",
   location: "Remote-first engineering studio serving businesses worldwide",
   responseSla: "Within 1 business day",
   copyrightYear: 2026,
@@ -71,71 +73,71 @@ export const WHY_CHOOSE_US: StrengthItem[] = [
   {
     title: "Business-first development",
     description:
-      "Every technical choice starts with operational impact—reducing manual effort, clarifying customer journeys, and supporting revenue rather than chasing trends.",
+      "We focus on what helps your business—saving staff time, getting more customers, and replacing messy spreadsheets.",
   },
   {
-    title: "Clean, maintainable architecture",
+    title: "Easy to update & grow",
     description:
-      "Typed APIs, modular components, and clear documentation so your internal team or future engineers can extend the system without friction.",
+      "Everything is built cleanly so adding new pages, features, or team tools later is fast and hassle-free.",
   },
   {
-    title: "Responsive user experiences",
+    title: "Works on phone & desktop",
     description:
-      "Interfaces designed for clarity across desktop workstations, tablets on the shop floor, and mobile devices—with fast initial loads and accessible controls.",
+      "Every website and dashboard loads fast and looks sharp on mobile phones, tablets, and office computers.",
   },
   {
-    title: "Transparent communication",
+    title: "Clear, direct communication",
     description:
-      "Direct access to the people designing and writing your software, with weekly working demos, honest trade-offs, and clear scope tracking.",
+      "You talk directly to the people building your project—with weekly updates you can open and test yourself.",
   },
   {
-    title: "Structured development process",
+    title: "Step-by-step delivery",
     description:
-      "From requirement discovery and wireframes to staging verification and release checklists, every milestone has defined deliverables.",
+      "From design preview to final launch, you know what is being built and when it will be ready.",
   },
   {
-    title: "Reliable post-launch support",
+    title: "Support after launch",
     description:
-      "Software does not end at deployment. We stay available for dependency updates, performance tuning, security patches, and iterative feature releases.",
+      "We don't disappear after launch. We stay available for updates, fixes, and new features whenever you need.",
   },
 ];
 
 export const WORKING_PRINCIPLES: WorkingPrinciple[] = [
   {
     number: "01",
-    title: "Honest representation over inflated claims",
+    title: "Honest work, zero fake claims",
     description:
-      "We do not publish fabricated client counts, synthetic testimonials, or exaggerated metrics. The systems showcased in our portfolio are clearly labeled for what they are: working internal platforms and reference architectures.",
+      "No fake reviews or made-up numbers. The websites and business tools in our portfolio are real builds you can inspect yourself.",
   },
   {
     number: "02",
-    title: "You work directly with the builders",
+    title: "Talk directly to the builders",
     description:
-      "No account-manager telephone game. The engineers and designers scoping your application are the same people structuring the database, building the UI, and shipping to production.",
+      "No middlemen or sales layers. You work directly with the team designing and building your website or software.",
   },
   {
     number: "03",
-    title: "Full code & infrastructure ownership",
+    title: "Everything stays in your name",
     description:
-      "Your repositories, cloud accounts, domains, and design files remain in your name from day one—documented cleanly so you are never locked into a vendor.",
+      "Your domain, hosting, and source files belong 100% to you from day one—no hidden lock-ins.",
   },
   {
     number: "04",
-    title: "Pragmatic scope & predictable delivery",
+    title: "Launch fast, expand anytime",
     description:
-      "We help you ship the essential core first, validate it with real users or staff, and expand methodically instead of over-engineering unused features.",
+      "We launch what your business needs first so you can start using it quickly, then add more features as you grow.",
   },
 ];
 
 export const ABOUT_COPY = {
   eyebrow: "About DevCraft Studio",
-  headline: "A focused engineering studio built for businesses that value craft and clarity.",
+  headline: "We build websites and software that are easy to use.",
   intro:
-    "DevCraft Studio is an independent software development studio partnering with founders, operations teams, and growing companies to design and build dependable web software.",
+    "DevCraft Studio helps business owners turn everyday work—and new ideas—into clean websites, online stores, and custom business tools.",
   mission:
-    "Our mission is straightforward: translate complex business workflows into calm, durable digital products—without agency bloat, vague timelines, or disposable code.",
+    "Our goal is simple: build reliable websites and software that anyone on your team can use—without confusing tech jargon or surprise delays.",
   philosophy:
-    "We believe good software feels obvious to the person using it and predictable to the team maintaining it. That means choosing proven technologies, writing structured TypeScript, designing readable interfaces, and keeping communication candid at every stage.",
+    "Good software shouldn't need a manual. We design clear screens, fast pages, and simple workflows so your staff and customers get things done effortlessly.",
   clientApproach:
     "Because we remain intentionally lean, every project receives senior attention from discovery through launch. We work in clear milestones, share real staging builds early, and stay beside you after release.",
 };
