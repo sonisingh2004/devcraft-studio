@@ -93,12 +93,9 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
                 What We Build
               </p>
               <span className="font-sans text-[11px] tabular-nums text-slate-muted">
-                0{projects.length} examples
+                0{projects.length} examples &middot; Click to preview
               </span>
             </div>
-            <p className="mt-2.5 max-w-sm text-sm leading-[1.6] text-ivory-muted">
-              Real examples of websites, dashboards, and business tools we create. Click any to preview below.
-            </p>
           </div>
 
           <div

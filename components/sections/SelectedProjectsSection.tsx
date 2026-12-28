@@ -27,10 +27,8 @@ export function SelectedProjectsSection() {
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm leading-[1.7] text-ink-secondary sm:text-base">
-                Take a look at actual business tools, portals, and websites we
-                created&mdash;from staff attendance and billing to student
-                portals and travel booking.
+              <p className="text-sm leading-[1.65] text-ink-secondary sm:text-base">
+                Actual websites, dashboards, and business tools we&apos;ve built.
               </p>
               <Link
                 href="/work"
@@ -87,8 +85,8 @@ export function SelectedProjectsSection() {
                   </Link>
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-[1.7] text-ink-secondary">
-                  {project.shortDescription}
+                <p className="mt-2 text-sm leading-[1.6] text-ink-secondary">
+                  {project.tagline}
                 </p>
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-5">

@@ -161,8 +161,8 @@ export function WorkFilterClient() {
                       </Link>
                     </h2>
 
-                    <p className="mt-3 text-sm leading-[1.7] text-ink-secondary">
-                      {project.shortDescription}
+                    <p className="mt-2.5 text-sm leading-[1.65] text-ink-secondary">
+                      {project.tagline}
                     </p>
                   </div>
 

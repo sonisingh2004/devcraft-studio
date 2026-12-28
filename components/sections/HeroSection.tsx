@@ -2,7 +2,13 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PROJECTS } from "@/data/projects";
 import { Container } from "@/components/ui/Container";
-import { ArrowRightIcon } from "@/components/ui/Icons";
+import {
+  ArrowRightIcon,
+  BrowserIcon,
+  CartIcon,
+  DashboardIcon,
+  SlidersIcon,
+} from "@/components/ui/Icons";
 import { HeroAmbientBackdrop } from "@/components/sections/HeroAmbientBackdrop";
 import { KineticHeadlineWord } from "@/components/sections/KineticHeadlineWord";
 import {
@@ -80,12 +86,31 @@ export function HeroSection() {
 
           <p
             style={enterAt(300)}
-            className="hero-fade mt-5 max-w-xl text-base leading-[1.65] text-ivory-muted sm:text-lg"
+            className="hero-fade mt-4 max-w-lg text-base leading-[1.6] text-ivory-muted sm:text-[17px]"
           >
-            Need a company website, an online store, or custom software to
-            manage your team, billing, and customers? We build it from
-            scratch&mdash;simple to use and tailored to your work.
+            From company websites to full business software&mdash;simple to use,
+            built for you.
           </p>
+
+          <div
+            style={enterAt(340)}
+            className="hero-fade mt-5 flex flex-wrap gap-2"
+          >
+            {[
+              { Icon: BrowserIcon, label: "Websites" },
+              { Icon: CartIcon, label: "Online Stores" },
+              { Icon: DashboardIcon, label: "Billing & HR Tools" },
+              { Icon: SlidersIcon, label: "Custom Apps" },
+            ].map(({ Icon, label }) => (
+              <span
+                key={label}
+                className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/[0.05] px-3.5 py-1.5 font-sans text-xs font-medium text-ivory-muted backdrop-blur-sm"
+              >
+                <Icon className="h-3.5 w-3.5 text-[#d68666]" />
+                <span>{label}</span>
+              </span>
+            ))}
+          </div>
 
           <div
             style={enterAt(370)}

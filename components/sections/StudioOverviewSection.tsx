@@ -8,25 +8,25 @@ const STUDIO_PILLARS = [
     index: "01",
     title: "Built around your business",
     description:
-      "We focus on what actually helps you—saving your team's time, making it easy for customers to buy or book, and replacing messy spreadsheets.",
+      "Save your team's time and replace messy spreadsheets with tools made for your work.",
   },
   {
     index: "02",
     title: "Talk directly to the builders",
     description:
-      "No middlemen or confusing handoffs. You speak directly with the people designing and building your website or software, with weekly updates you can test.",
+      "No middlemen—speak directly with the team building your product, with weekly updates.",
   },
   {
     index: "03",
     title: "100% ownership from day one",
     description:
-      "Your website, domain, cloud account, and source code stay completely in your name—so you are never locked into any vendor.",
+      "Your website, domain, and source code stay completely in your name—no lock-in.",
   },
   {
     index: "04",
     title: "Support after launch",
     description:
-      "We don't disappear once your site goes live. We stay available for updates, new features, and keeping everything running smoothly.",
+      "We stay available for updates, new features, and keeping everything running smoothly.",
   },
 ];
 
@@ -44,10 +44,9 @@ export function StudioOverviewSection() {
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-sm leading-[1.7] text-ink-secondary sm:text-base">
-              We partner with business owners and growing teams to turn everyday
-              work into clean, easy-to-use websites and software&mdash;no
-              confusing tech jargon, no hidden surprises.
+            <p className="text-sm leading-[1.65] text-ink-secondary sm:text-base">
+              No confusing tech jargon—just clean websites and software built
+              around your business.
             </p>
             <Link
               href="/about"

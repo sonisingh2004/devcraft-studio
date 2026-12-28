@@ -52,10 +52,8 @@ export default function WorkPage() {
               </h1>
             </div>
             <div className="lg:col-span-5 lg:border-l lg:border-white/12 lg:pl-8">
-              <p className="text-sm leading-[1.68] text-ivory-muted sm:text-[15px]">
-                Browse sample builds and custom tools we&apos;ve created for
-                businesses&mdash;from staff attendance and billing dashboards to
-                online portals and travel websites.
+              <p className="text-sm leading-[1.65] text-ivory-muted sm:text-[15px]">
+                Click any project below to see how it works and what it does.
               </p>
             </div>
           </div>
