@@ -7,14 +7,24 @@ import type { ProjectCategory } from "@/types/agency";
 import { ProjectPreview } from "@/components/previews/ProjectPreview";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 
+const WORK_PRIORITY: Readonly<Record<string, number>> = {
+  "interactive-3d-cafe-website": 0,
+  "cloud-kitchen-management-platform": 1,
+};
+
+const WORK_PROJECTS = [...PROJECTS].sort(
+  (first, second) =>
+    (WORK_PRIORITY[first.slug] ?? 2) - (WORK_PRIORITY[second.slug] ?? 2),
+);
+
 export function WorkFilterClient() {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>("All");
 
   const filteredProjects =
     selectedCategory === "All"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === selectedCategory);
+      ? WORK_PROJECTS
+      : WORK_PROJECTS.filter((project) => project.category === selectedCategory);
 
   const isSingle = filteredProjects.length === 1;
 
@@ -171,10 +181,10 @@ export function WorkFilterClient() {
                       {project.technologies.slice(0, 3).join(" · ")}
                     </span>
                     <Link
-                      href={`/work/${project.slug}`}
+                      href={project.liveDemoUrl ?? `/work/${project.slug}`}
                       className="group/link inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
                     >
-                      <span>View Case Study</span>
+                      <span>{project.liveDemoUrl ? "View Live Demo" : "View Case Study"}</span>
                       <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-border-strong transition-colors duration-200 group-hover/link:border-terracotta group-hover/link:bg-terracotta group-hover/link:text-white">
                         <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-200 ease-brand group-hover/link:translate-x-0.5" />
                       </span>

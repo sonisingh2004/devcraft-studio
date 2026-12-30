@@ -20,10 +20,11 @@ export interface ProjectConcept {
   architectureNotes: string[];
   technologies: string[];
   scopeTags: string[];
-  previewVariant: "hr" | "banking" | "compliance" | "education" | "tourism" | "kitchen";
+  previewVariant: "hr" | "banking" | "compliance" | "education" | "tourism" | "kitchen" | "cafe";
   imageSrc: string;
   imageAlt: string;
   accentColor: string;
+  liveDemoUrl?: string;
   verifiedOutcome?: string;
 }
 

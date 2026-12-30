@@ -184,7 +184,7 @@ export const PROJECTS: ProjectConcept[] = [
     title: "Cloud Kitchen Management Platform",
     shortTitle: "Cloud Kitchen Operations",
     category: "Commerce & Marketplaces",
-    classification: "Internal Platform Concept",
+    classification: "Self-built Demo",
     tagline: "Direct online ordering, multi-brand kitchen dispatch, and live delivery coordination.",
     shortDescription:
       "An operational commerce platform built for cloud kitchens to run direct brand storefronts, route incoming orders to kitchen stations, and coordinate courier dispatch without third-party commission leakage.",
@@ -212,6 +212,40 @@ export const PROJECTS: ProjectConcept[] = [
     imageSrc: "/images/projects/cloud-kitchen.jpg",
     imageAlt: "Cloud Kitchen Management Platform storefront and dispatch queue displays",
     accentColor: "#7A3E26",
+  },
+  {
+    slug: "interactive-3d-cafe-website",
+    title: "Interactive 3D Café Website",
+    shortTitle: "Monsoon Cup Café",
+    category: "Digital Experiences",
+    classification: "Self-built Demo",
+    tagline: "Explore drinks, see menu prices, and try the table request form.",
+    shortDescription:
+      "A self-built café website demo with a rotating 3D coffee cup, animated drinks, a menu with prices, and a table request form.",
+    overview:
+      "Monsoon Cup is a café website demo where visitors can explore the menu, interact with a 3D coffee cup, and try a table request form.",
+    problem:
+      "Café visitors want to check prices and see how to request a table before making plans.",
+    solution:
+      "The site brings the menu and table request form together, with an interactive drink preview that reflects the café’s atmosphere.",
+    keyFeatures: [
+      "Drag to rotate and tilt the 3D coffee cup",
+      "Choose drinks and watch the pour animation",
+      "Browse menu items and prices",
+      "Switch between light and dark modes",
+      "Try the table request form",
+    ],
+    architectureNotes: [
+      "The page keeps menu prices and table requests separate from the optional 3D interaction.",
+      "The layout adapts to mobile and desktop screens.",
+    ],
+    technologies: ["3D Web"],
+    scopeTags: ["Interactive Drinks", "Menu & Pricing", "Table Requests"],
+    previewVariant: "cafe",
+    imageSrc: "/images/projects/interactive-3d-cafe.jpg",
+    imageAlt: "Monsoon Cup Café homepage with a 3D coffee cup beside the menu and table request links",
+    accentColor: "#A65536",
+    liveDemoUrl: "https://cafe-hazel-six.vercel.app/",
   },
 ];
 

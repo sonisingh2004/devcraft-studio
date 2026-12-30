@@ -82,10 +82,10 @@ export function CaseStudyView({ project }: CaseStudyViewProps) {
                   <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 ease-brand group-hover:translate-x-0.5" />
                 </Link>
                 <Link
-                  href="/work"
+                  href={project.liveDemoUrl ?? "/work"}
                   className="inline-flex items-center border-b border-white/25 pb-0.5 text-sm font-medium text-ivory-muted transition-colors duration-150 hover:border-ivory hover:text-ivory"
                 >
-                  All Projects
+                  {project.liveDemoUrl ? "View Live Demo" : "All Projects"}
                 </Link>
               </div>
             </div>
