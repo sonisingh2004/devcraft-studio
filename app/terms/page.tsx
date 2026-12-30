@@ -3,6 +3,7 @@ import { SITE_CONFIG } from "@/data/agency";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms & Conditions",
   description: `Terms and Conditions governing use of the ${SITE_CONFIG.name} website.`,
 };

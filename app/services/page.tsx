@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services — Websites, Online Stores & Business Software",
   description:
     "Company websites, online stores, custom business software, admin dashboards, and ongoing support.",

@@ -4,6 +4,7 @@ import { WorkFilterClient } from "@/components/work/WorkFilterClient";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/work" },
   title: "Selected Work & Reference Systems",
   description:
     "Explore software systems and web platforms spanning HR management, regulatory compliance, core banking operations, tourism, and education discovery.",

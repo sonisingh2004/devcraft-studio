@@ -3,6 +3,7 @@ import { SITE_CONFIG } from "@/data/agency";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy-policy" },
   title: "Privacy Policy",
   description: `Privacy Policy for ${SITE_CONFIG.name} regarding project inquiries and website visitors.`,
 };

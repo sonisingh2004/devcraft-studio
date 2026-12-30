@@ -11,6 +11,7 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { ArrowRightIcon, CheckIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About DevCraft Studio",
   description:
     "Learn how DevCraft Studio builds simple, dependable websites and custom business software.",

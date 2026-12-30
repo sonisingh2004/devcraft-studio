@@ -8,6 +8,7 @@ import { StudioOverviewSection } from "@/components/sections/StudioOverviewSecti
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: `${SITE_CONFIG.name} — Custom Software & Web Application Agency`,
   description:
     "From business websites to custom web applications, SaaS platforms, e-commerce, and operational dashboards—we help businesses turn ideas into reliable digital products.",

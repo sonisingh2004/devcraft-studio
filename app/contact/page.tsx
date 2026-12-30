@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Start a Project — Contact",
   description:
     "Tell us what website or business software you need. We review every inquiry directly and respond within one business day.",

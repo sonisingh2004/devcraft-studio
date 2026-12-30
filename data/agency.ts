@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   tagline: "Custom web applications, business platforms, and dependable digital engineering.",
   description:
     "Boutique software development studio designing and engineering custom business websites, full-stack web applications, SaaS platforms, e-commerce systems, and operational dashboards.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://devcraftstudio.example",
+  url: "https://www.devcraftstudio.in",
   email: "devcraftstudio.official@gmail.com",
   whatsappNumber: "+91 91423 28629",
   whatsappHref:
