@@ -20,7 +20,7 @@ export interface ProjectConcept {
   architectureNotes: string[];
   technologies: string[];
   scopeTags: string[];
-  previewVariant: "hr" | "banking" | "compliance" | "education" | "tourism" | "kitchen" | "cafe";
+  previewVariant: "hr" | "banking" | "compliance" | "education" | "tourism" | "kitchen" | "cafe" | "bakery";
   imageSrc: string;
   imageAlt: string;
   accentColor: string;

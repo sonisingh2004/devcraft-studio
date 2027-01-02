@@ -2,6 +2,9 @@
 
 # dependencies
 /node_modules
+/DevCraft-Post09
+/DevCraft-Reel-Voice
+/BakeryReel
 /.pnp
 .pnp.*
 .yarn/*

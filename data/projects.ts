@@ -9,6 +9,8 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 ];
 
 export const PROJECTS: ProjectConcept[] = [
+
+
   {
     slug: "hr-management-system",
     title: "HR Management System",
@@ -179,7 +181,76 @@ export const PROJECTS: ProjectConcept[] = [
     imageAlt: "Odisha Vacations regional tourism platform homepage featuring coastal destination photography and heritage exploration navigation",
     accentColor: "#1F5E5B",
   },
+    {
+    slug: "little-tin-bakery-website",
+    title: "Artisan Bakery & Custom Cake Website",
+    shortTitle: "Little Tin Bakehouse",
+    category: "Commerce & Marketplaces",
+    classification: "Self-built Demo",
+    tagline: "Browse daily bakes, switch Cream & Cocoa themes, and request custom cakes.",
+    shortDescription:
+      "A self-built artisan bakery website demo featuring daily small-batch bakes, Cream and Cocoa theme modes, celebration cake inquiries, and an interactive order flow.",
+    overview:
+      "Little Tin Bakery is a bakery website demo where visitors can browse daily cakes, cookies, and bread, switch between Cream and Cocoa themes, and submit custom celebration cake requests.",
+    problem:
+      "Local bakeries often rely on scattered WhatsApp messages and PDF menus, making it hard for customers to see available bakes and request custom cakes.",
+    solution:
+      "The site organizes daily bakes, pricing, and celebration cake requests into a warm, mobile-friendly storefront with Cream and Cocoa themes.",
+    keyFeatures: [
+      "Browse daily small-batch cakes, cookies, and breads",
+      "Switch between Cream and Cocoa visual themes",
+      "Submit custom celebration cake requests",
+      "Pick delivery or pickup dates from the calendar",
+      "Mobile-first storefront designed for quick browsing",
+    ],
+    architectureNotes: [
+      "Menu items, custom cake inquiries, and date selection are structured for easy updates.",
+      "Built for fast loading and smooth browsing on mobile phones and desktops.",
+    ],
+    technologies: ["Online Storefront", "Custom Orders", "Mobile First"],
+    scopeTags: ["Bakery Storefront", "Custom Cakes", "Order Requests"],
+    previewVariant: "bakery",
+    imageSrc: "/images/projects/little-tin-bakery.jpg",
+    imageAlt: "Little Tin Bakery homepage showing Cream and Cocoa theme toggle and baked goods",
+    accentColor: "#8C2D46",
+    liveDemoUrl: "https://bakery.devcraftstudio.in/",
+  },
+
   {
+    slug: "interactive-3d-cafe-website",
+    title: "Interactive 3D Café Website",
+    shortTitle: "Monsoon Cup Café",
+    category: "Digital Experiences",
+    classification: "Self-built Demo",
+    tagline: "Explore drinks, see menu prices, and try the table request form.",
+    shortDescription:
+      "A self-built café website demo with a rotating 3D coffee cup, animated drinks, a menu with prices, and a table request form.",
+    overview:
+      "Monsoon Cup is a café website demo where visitors can explore the menu, interact with a 3D coffee cup, and try a table request form.",
+    problem:
+      "Café visitors want to check prices and see how to request a table before making plans.",
+    solution:
+      "The site brings the menu and table request form together, with an interactive drink preview that reflects the café’s atmosphere.",
+    keyFeatures: [
+      "Drag to rotate and tilt the 3D coffee cup",
+      "Choose drinks and watch the pour animation",
+      "Browse menu items and prices",
+      "Switch between light and dark modes",
+      "Try the table request form",
+    ],
+    architectureNotes: [
+      "The page keeps menu prices and table requests separate from the optional 3D interaction.",
+      "The layout adapts to mobile and desktop screens.",
+    ],
+    technologies: ["3D Web"],
+    scopeTags: ["Interactive Drinks", "Menu & Pricing", "Table Requests"],
+    previewVariant: "cafe",
+    imageSrc: "/images/projects/interactive-3d-cafe.jpg",
+    imageAlt: "Monsoon Cup Café homepage with a 3D coffee cup beside the menu and table request links",
+    accentColor: "#A65536",
+    liveDemoUrl: "https://cafe.devcraftstudio.in",
+  },
+    {
     slug: "cloud-kitchen-management-platform",
     title: "Cloud Kitchen Management Platform",
     shortTitle: "Cloud Kitchen Operations",
@@ -213,40 +284,7 @@ export const PROJECTS: ProjectConcept[] = [
     imageAlt: "Cloud Kitchen Management Platform storefront and dispatch queue displays",
     accentColor: "#7A3E26",
   },
-  {
-    slug: "interactive-3d-cafe-website",
-    title: "Interactive 3D Café Website",
-    shortTitle: "Monsoon Cup Café",
-    category: "Digital Experiences",
-    classification: "Self-built Demo",
-    tagline: "Explore drinks, see menu prices, and try the table request form.",
-    shortDescription:
-      "A self-built café website demo with a rotating 3D coffee cup, animated drinks, a menu with prices, and a table request form.",
-    overview:
-      "Monsoon Cup is a café website demo where visitors can explore the menu, interact with a 3D coffee cup, and try a table request form.",
-    problem:
-      "Café visitors want to check prices and see how to request a table before making plans.",
-    solution:
-      "The site brings the menu and table request form together, with an interactive drink preview that reflects the café’s atmosphere.",
-    keyFeatures: [
-      "Drag to rotate and tilt the 3D coffee cup",
-      "Choose drinks and watch the pour animation",
-      "Browse menu items and prices",
-      "Switch between light and dark modes",
-      "Try the table request form",
-    ],
-    architectureNotes: [
-      "The page keeps menu prices and table requests separate from the optional 3D interaction.",
-      "The layout adapts to mobile and desktop screens.",
-    ],
-    technologies: ["3D Web"],
-    scopeTags: ["Interactive Drinks", "Menu & Pricing", "Table Requests"],
-    previewVariant: "cafe",
-    imageSrc: "/images/projects/interactive-3d-cafe.jpg",
-    imageAlt: "Monsoon Cup Café homepage with a 3D coffee cup beside the menu and table request links",
-    accentColor: "#A65536",
-    liveDemoUrl: "https://cafe-hazel-six.vercel.app/",
-  },
+
 ];
 
 export function getProjectBySlug(slug: string): ProjectConcept | undefined {

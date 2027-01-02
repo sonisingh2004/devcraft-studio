@@ -1,9 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { HeroMockup } from "@/components/sections/HeroMockups";
+
+const REAL_IMAGE_SLUGS = new Set([
+  "interactive-3d-cafe-website",
+  "little-tin-bakery-website",
+]);
 
 export interface HeroProjectItem {
   slug: string;
@@ -193,6 +199,7 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
           <div className="relative w-full overflow-hidden bg-white sm:aspect-[19/10]">
             {projects.map((project) => {
               const isActive = project.slug === active.slug;
+              const useRealImage = REAL_IMAGE_SLUGS.has(project.slug);
               return (
                 <div
                   key={project.slug}
@@ -203,7 +210,21 @@ export function HeroInteractive({ projects, children }: HeroInteractiveProps) {
                       : "pointer-events-none absolute inset-0 translate-y-1.5 scale-[1.01] opacity-0"
                   }`}
                 >
-                  <HeroMockup slug={project.slug} />
+                  {useRealImage ? (
+                    <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:h-full">
+                      <Image
+                        src={project.src}
+                        alt={project.alt}
+                        fill
+                        priority={project.slug === projects[0].slug}
+                        unoptimized
+                        sizes="(max-width: 1280px) 100vw, 1200px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <HeroMockup slug={project.slug} />
+                  )}
                 </div>
               );
             })}

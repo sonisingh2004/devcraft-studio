@@ -17,10 +17,10 @@ import {
 } from "@/components/sections/HeroShowcase";
 
 const HERO_PROJECTS_META = [
+  { slug: "interactive-3d-cafe-website", label: "Café Website" },
+  { slug: "little-tin-bakery-website", label: "Bakery Store" },
   { slug: "core-banking-management-system", label: "Finance & Loans" },
   { slug: "hr-management-system", label: "Staff & Payroll" },
-  { slug: "compliance-management-system", label: "Office & Records" },
-  { slug: "eduodisha-education-platform", label: "Education Portal" },
 ] as const;
 
 function enterAt(delayMs: number): CSSProperties {

@@ -970,8 +970,190 @@ function EducationMockup() {
   );
 }
 
+function CafeMockup() {
+  return (
+    <div className="flex h-full w-full select-none flex-col overflow-hidden bg-[#f4efe6] font-sans text-[#231f1b]">
+      {/* Cafe navbar */}
+      <div className="flex items-center justify-between border-b border-[#231f1b]/10 bg-[#f4efe6] px-4 py-2.5 sm:px-6">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#b9573b]" />
+          <span className="text-xs font-semibold tracking-tight text-[#231f1b] sm:text-sm">
+            Monsoon Cup
+          </span>
+        </div>
+        <div className="hidden gap-4 text-[9.5px] font-medium text-[#5a534c] md:flex">
+          <span>Story</span>
+          <span>Menu</span>
+          <span>Snacks</span>
+          <span>Atmosphere</span>
+          <span>Visit</span>
+        </div>
+        <div className="flex items-center gap-2 text-[9px] font-semibold">
+          <span className="hidden h-5 w-5 items-center justify-center rounded-full border border-[#231f1b]/15 text-[#5a534c] sm:inline-flex">
+            &#9790;
+          </span>
+          <span className="rounded-full bg-[#b9573b] px-3 py-1 text-white">
+            Reserve a Table
+          </span>
+        </div>
+      </div>
+
+      {/* Split hero */}
+      <div className="relative grid flex-1 grid-cols-1 items-center gap-4 overflow-hidden bg-gradient-to-br from-[#f4efe6] via-[#eee8dc] to-[#dfe5dc] px-5 py-4 sm:grid-cols-12 sm:px-8">
+        <div className="sm:col-span-6">
+          <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#8d7462]">
+            &mdash; Specialty Coffee &amp; Rainy-Day Bakehouse
+          </p>
+          <p className="mt-2 font-display text-2xl font-bold leading-[1.04] tracking-tight text-[#231f1b] sm:text-4xl">
+            Stay till the
+            <span className="block">rain stops.</span>
+          </p>
+          <p className="mt-2.5 max-w-xs text-[9.5px] leading-relaxed text-[#5a534c] sm:text-[10.5px]">
+            South Indian filter coffee, cardamom bakes, and a window seat on
+            Lake Road.
+          </p>
+          <div className="mt-3.5 flex items-center gap-3 text-[9.5px] font-semibold">
+            <span className="rounded-full bg-[#b9573b] px-3.5 py-1.5 text-white">
+              Explore Menu &darr;
+            </span>
+            <span className="text-[#231f1b]">Visit Us</span>
+          </div>
+          <div className="mt-4 hidden items-center gap-4 text-[8.5px] text-[#6d655c] sm:flex">
+            <span>&#9719; Open 8am&ndash;10pm</span>
+            <span>&#9749; Single-Origin Beans</span>
+            <span>&#9679; Free Wi-Fi</span>
+          </div>
+        </div>
+
+        {/* 3D coffee cup & wooden coaster visual */}
+        <div className="relative flex flex-col items-center justify-center sm:col-span-6">
+          <div className="relative flex h-36 w-36 items-center justify-center sm:h-48 sm:w-48">
+            {/* Wooden coaster */}
+            <div className="absolute bottom-2 h-14 w-36 rounded-[50%] bg-gradient-to-b from-[#b4764e] to-[#8b5535] shadow-[0_14px_24px_-8px_rgba(62,35,20,0.45)] sm:h-16 sm:w-44" />
+            {/* White saucer */}
+            <div className="absolute bottom-5 h-12 w-28 rounded-[50%] bg-gradient-to-b from-white to-[#e8e3da] shadow-md sm:h-14 sm:w-36" />
+            {/* Terracotta cup */}
+            <div className="relative -mt-4 h-20 w-24 rounded-b-[42%] rounded-t-[18%] bg-gradient-to-br from-[#e29f85] via-[#d28468] to-[#b56348] shadow-lg sm:h-24 sm:w-28">
+              {/* Latte foam rim */}
+              <div className="mx-auto mt-1 h-7 w-[90%] rounded-[50%] border-2 border-[#f6e8dc] bg-gradient-to-br from-[#d98a4c] via-[#b86730] to-[#8a451c]" />
+              {/* Cup handle */}
+              <div className="absolute -right-4 top-4 h-9 w-5 rounded-r-full border-[5px] border-[#d28468]" />
+            </div>
+          </div>
+          <span className="mt-1 rounded-full bg-white/80 px-3 py-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-[#5a534c] shadow-xs backdrop-blur-xs">
+            Drag to Spin &amp; Tilt
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BakeryMockup() {
+  return (
+    <div className="flex h-full w-full select-none flex-col overflow-hidden bg-[#fdf8f0] font-sans text-[#3a221d]">
+      {/* Checkered gingham awning */}
+      <div
+        className="h-4 w-full shrink-0"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(90deg, #d7b2b8 0 18px, #f7ecee 18px 36px)",
+        }}
+      />
+
+      {/* Bakery navbar */}
+      <div className="flex items-center justify-between border-b border-[#3a221d]/10 px-4 py-2.5 sm:px-6">
+        <div className="flex items-center gap-2">
+          <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#8c2d46] text-[10px] font-bold text-white">
+            L
+          </span>
+          <span className="text-xs font-bold tracking-tight text-[#3a221d] sm:text-sm">
+            Little Tin Bakery
+          </span>
+        </div>
+
+        <div className="hidden items-center rounded-full bg-[#f4e4b8] p-0.5 text-[8.5px] font-semibold sm:flex">
+          <span className="rounded-full bg-[#8c2d46] px-2.5 py-0.5 text-white">
+            &#9728; Cream
+          </span>
+          <span className="px-2.5 py-0.5 text-[#5a3b34]">&#9790; Cocoa</span>
+        </div>
+
+        <div className="flex items-center gap-2 text-[9px] font-semibold">
+          <span className="hidden text-[#5a3b34] md:inline">Daily Menu</span>
+          <span className="hidden text-[#5a3b34] md:inline">Custom Cakes</span>
+          <span className="rounded-full border border-[#3a221d]/15 bg-white px-2.5 py-1 text-[#3a221d]">
+            Order Box
+          </span>
+        </div>
+      </div>
+
+      {/* Bakery split hero */}
+      <div className="grid flex-1 grid-cols-1 items-center gap-4 px-5 py-4 sm:grid-cols-12 sm:px-8">
+        <div className="sm:col-span-6">
+          <p className="font-display text-2xl font-bold leading-[1.06] tracking-tight text-[#3a221d] sm:text-3xl">
+            Baked at home,
+            <span className="block">the slow way.</span>
+          </p>
+          <p className="mt-2.5 max-w-xs text-[9.5px] leading-relaxed text-[#6b4f47] sm:text-[10.5px]">
+            Small batches of cakes, cookies and bread from one busy kitchen.
+            Tell us a day ahead and yours comes out of the oven that morning.
+          </p>
+          <div className="mt-3.5 flex flex-wrap items-center gap-3 text-[9.5px] font-semibold">
+            <span className="rounded-full bg-[#8c2d46] px-4 py-1.5 text-white">
+              Choose your bakes
+            </span>
+            <span className="border-b border-[#3a221d]/40 pb-0.5 text-[#3a221d]">
+              Celebration cakes &rarr;
+            </span>
+          </div>
+        </div>
+
+        {/* Artisan bakery showcase card */}
+        <div className="hidden sm:col-span-6 sm:block">
+          <div className="rounded-xl border-2 border-[#f1da9a] bg-white p-3 shadow-[0_12px_28px_-14px_rgba(58,34,29,0.22)]">
+            <div className="flex items-center justify-between border-b border-[#3a221d]/10 pb-2 text-[9px]">
+              <span className="font-semibold text-[#8c2d46]">
+                Fresh Morning Batch
+              </span>
+              <span className="rounded-full bg-[#fdf3d7] px-2 py-0.5 text-[8px] font-semibold text-[#6b4f47]">
+                Pre-order Open
+              </span>
+            </div>
+            <div className="mt-2.5 grid grid-cols-2 gap-2 text-[9px]">
+              {[
+                { name: "Dark Cocoa Layer Cake", price: "₹1,250", tag: "Bestseller" },
+                { name: "Brown Butter Cookies", price: "₹380", tag: "Box of 6" },
+                { name: "Country Sourdough", price: "₹290", tag: "Daily Loaf" },
+                { name: "Custom Celebration", price: "On Request", tag: "Pick Date" },
+              ].map((item) => (
+                <div
+                  key={item.name}
+                  className="rounded-lg border border-[#3a221d]/10 bg-[#fdf8f0] p-2"
+                >
+                  <p className="text-[7.5px] font-semibold uppercase tracking-wider text-[#8c2d46]">
+                    {item.tag}
+                  </p>
+                  <p className="mt-0.5 truncate font-semibold text-[#3a221d]">
+                    {item.name}
+                  </p>
+                  <p className="mt-0.5 font-bold text-[#6b4f47]">{item.price}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function HeroMockup({ slug }: { slug: string }) {
   switch (slug) {
+    case "interactive-3d-cafe-website":
+      return <CafeMockup />;
+    case "little-tin-bakery-website":
+      return <BakeryMockup />;
     case "core-banking-management-system":
       return <BankingMockup />;
     case "hr-management-system":
@@ -981,6 +1163,6 @@ export function HeroMockup({ slug }: { slug: string }) {
     case "eduodisha-education-platform":
       return <EducationMockup />;
     default:
-      return <BankingMockup />;
+      return <CafeMockup />;
   }
 }
